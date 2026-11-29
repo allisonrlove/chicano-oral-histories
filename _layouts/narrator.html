@@ -1,0 +1,77 @@
+---
+# =============================================================================
+# NARRATOR PAGE LAYOUT
+# Every file in the _narrators/ folder uses this layout automatically.
+# To change how ALL narrator pages look, edit this file.
+# To change ONE narrator, edit that narrator's file in _narrators/.
+# =============================================================================
+layout: base
+---
+{% assign others = site.narrators | where_exp: "n", "n.url != page.url" | sort: "title" %}
+
+<div class="narrator">
+  <aside class="narrator__facts">
+    {% capture n_img %}{% include images/image-path.html image-path=page.thumbnail %}{% endcapture %}
+    <img class="narrator__portrait" src="{{ n_img | strip }}" alt="Portrait of {{ page.title }}">
+    <dl class="facts">
+      <dt>Location</dt><dd>{{ page.placename }}</dd>
+      {% if page.interviewed %}<dt>Interviewed</dt><dd>{{ page.interviewed }}</dd>{% endif %}
+      {% if page.interviewer %}<dt>Interviewer</dt><dd>{{ page.interviewer }}</dd>{% endif %}
+      {% if page.length %}<dt>Length</dt><dd>{{ page.length }}</dd>{% endif %}
+      {% if page.language %}<dt>Language</dt><dd>{{ page.language }}</dd>{% endif %}
+    </dl>
+    {% if page.topics %}
+    <p class="narrator__topics">{% for t in page.topics %}<span class="tag">{{ t }}</span>{% endfor %}</p>
+    {% endif %}
+  </aside>
+
+  <div class="narrator__main">
+    <div class="media-slot">
+      {% if page.video %}
+      <iframe src="{{ page.video }}" title="Interview with {{ page.title }}" allowfullscreen loading="lazy"></iframe>
+      {% else %}
+      {% comment %}
+        EDIT: to embed the interview, add a line to this narrator's file such as
+          video: https://www.youtube.com/embed/VIDEO_ID
+        For audio only, use {% raw %}{% include media/audio.html %}{% endraw %} in the page text.
+      {% endcomment %}
+      <div class="media-slot__placeholder">
+        <i class="fa-solid fa-circle-play" aria-hidden="true"></i>
+        <strong>Interview coming soon</strong>
+        <span>Video or audio will appear here.</span>
+      </div>
+      {% endif %}
+    </div>
+
+    <h2>About this interview</h2>
+    <p class="lede">{{ page.summary }}</p>
+
+    {{ content }}
+
+    <h2>Transcript</h2>
+    <details class="transcript">
+      <summary>Read the verified transcript</summary>
+      <div class="transcript__body">
+        {% if page.transcript %}{{ page.transcript | markdownify }}{% else %}
+        <p><em>Placeholder.</em> The verified transcript will be added here once the interview has been processed. Paste it into the <code>transcript:</code> section of this narrator’s file.</p>
+        {% endif %}
+      </div>
+    </details>
+
+    <h2>Archive materials</h2>
+    <ul class="archive-list">
+      {% if page.archive %}
+      {% for a in page.archive %}
+      <li><span class="tag">{{ a.type }}</span> {% if a.url %}<a href="{{ a.url }}">{{ a.title }}</a>{% else %}{{ a.title }}{% endif %}</li>
+      {% endfor %}
+      {% else %}
+      <li><span class="tag">Photo</span> Archival photographs will be listed here.</li>
+      <li><span class="tag">Document</span> Related documents and ephemera will be listed here.</li>
+      {% endif %}
+    </ul>
+  </div>
+</div>
+
+<h2 class="more-voices__title">More voices</h2>
+{% include nav/portrait-grid.html items=others limit=4 %}
+<p><a class="btn btn-outline-primary" href="{{ '/oral-histories/' | relative_url }}">&larr; Back to all oral histories</a></p>

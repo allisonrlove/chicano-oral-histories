@@ -1,2 +1,27 @@
-title: Oral Histories of Farming along the Middle Rio Grande
+title: Women’s Work in New Mexico
+tagline: Chicana/o Studies Oral History Project
+description: An oral history project of the University of New Mexico Chicana/o Studies Department documenting the labor and lives of Nuevo Mexicanas.
 baseurl: 
+
+# THEME: the site's look (colors, fonts, nav, cards) lives in assets/css/themes/<name>.css
+# Available themes:
+#   nuevo-mexico-bold  - poster / zine look (current)
+#   nuevo-mexico       - original softer, editorial look
+# To switch, change the name below and save. Nothing else needs to change.
+theme_css: nuevo-mexico-bold
+
+# ORAL HISTORY NARRATORS: each file in the _narrators/ folder becomes its own page
+# at /oral-histories/<file-name>/ and a pin on the map. See README.md.
+collections:
+  narrators:
+    output: true
+    permalink: /oral-histories/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: "narrators"
+    values:
+      layout: narrator
+      header-image: /assets/images/hero-placeholder.svg
+      header-tier: banner

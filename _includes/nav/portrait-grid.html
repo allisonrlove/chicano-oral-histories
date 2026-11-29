@@ -1,0 +1,52 @@
+{% comment %}
+  PORTRAIT GRID  (made for this site)
+  Compact grid of narrator portraits, each linking to that narrator's page.
+
+  Usage:  {% include nav/portrait-grid.html items=site.narrators %}
+          {% include nav/portrait-grid.html items=site.narrators limit=4 %}
+          {% include nav/portrait-grid.html items=site.narrators filters=true %}   (adds topic filter buttons)
+{% endcomment %}
+{% assign pg_items = include.items | sort: "title" %}
+{% assign pg_limit = include.limit | default: 999 %}
+
+{% if include.filters %}
+{% assign pg_topics = pg_items | map: "topics" | join: "," | split: "," | uniq | sort %}
+<div class="filter-chips" role="group" aria-label="Filter by topic">
+  <button type="button" class="chip is-active" data-filter="all">All</button>
+  {% for t in pg_topics %}{% if t != "" %}<button type="button" class="chip" data-filter="{{ t | slugify }}">{{ t }}</button>{% endif %}{% endfor %}
+</div>
+{% endif %}
+
+<div class="portrait-grid">
+  {% for item in pg_items limit: pg_limit %}
+  <a class="portrait" href="{{ item.url | relative_url }}" data-topics="{% for t in item.topics %}{{ t | slugify }} {% endfor %}">
+    {% capture pg_img %}{% include images/image-path.html image-path=item.thumbnail %}{% endcapture %}
+    <img class="portrait__img" src="{{ pg_img | strip }}" alt="Portrait of {{ item.title }}" loading="lazy">
+    <span class="portrait__body">
+      <span class="portrait__place">{{ item.placename }}</span>
+      <strong class="portrait__name">{{ item.title }}</strong>
+      {% if item.topics %}<span class="portrait__tag">{{ item.topics | first }}</span>{% endif %}
+    </span>
+  </a>
+  {% endfor %}
+</div>
+
+{% if include.filters %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var chips = document.querySelectorAll('.filter-chips .chip');
+  var tiles = document.querySelectorAll('.portrait-grid .portrait');
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      chips.forEach(function (c) { c.classList.remove('is-active'); });
+      chip.classList.add('is-active');
+      var f = chip.getAttribute('data-filter');
+      tiles.forEach(function (t) {
+        var match = f === 'all' || (' ' + t.getAttribute('data-topics')).indexOf(' ' + f + ' ') > -1;
+        t.style.display = match ? '' : 'none';
+      });
+    });
+  });
+});
+</script>
+{% endif %}

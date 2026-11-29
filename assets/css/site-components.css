@@ -1,0 +1,120 @@
+/*****************************************************
+SITE COMPONENTS  (made for the Women's Work in New Mexico site)
+Layout and structure for the components added to this site:
+home page blocks, map, portrait grid, resources,
+accordion, educator cards, contact, narrator pages, footer.
+
+This file only does STRUCTURE (grids, sizes, spacing) so every theme
+works. Colors, fonts and the "look" live in assets/css/themes/.
+*****************************************************/
+
+/* ---------- Section labels and intros ---------- */
+.section-label { margin: 3rem 0 1.25rem; }
+.section-intro { max-width: 46rem; margin-bottom: 1.5rem; }
+
+/* ---------- Home: about / method / outputs ---------- */
+.about__lede { max-width: none !important; margin-bottom: 1.75rem; }
+.about__cols { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
+.about__col p, .method p, .output-card p { max-width: none !important; margin: 0; }
+.method { margin-bottom: 1.75rem; }
+.outputs { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-bottom: 1rem; }
+.output-card { padding: 1.5rem; }
+.output-card__label { display: block; margin-bottom: .6rem; }
+.subhead { margin: 2.25rem 0 1rem; }
+.prose-columns { max-width: none; }
+.prose-columns p { max-width: none !important; break-inside: avoid-column; }
+@media (min-width: 900px) {
+  .about__cols { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .outputs { grid-template-columns: 1fr 1fr; }
+  .prose-columns { column-count: 2; column-gap: 3rem; }
+}
+
+/* ---------- Portrait grid + filter chips ---------- */
+.portrait-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin: 1rem 0 2rem; }
+.portrait { display: block; text-decoration: none; }
+.portrait__img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; }
+.portrait__body { display: block; padding: .7rem .8rem .85rem; }
+.portrait__place, .portrait__name, .portrait__tag { display: block; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.chip { cursor: pointer; padding: .35rem .85rem; background: none; }
+@media (min-width: 640px) { .portrait-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) { .portrait-grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* ---------- Call-to-action band ---------- */
+.cta-band { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1.5rem; margin: 2rem 0; }
+.cta-band strong, .cta-band span { display: block; }
+
+/* ---------- Compact cards ---------- */
+.card-grid--compact .card-img-top { display: none; }
+
+/* ---------- Map ---------- */
+.nm-map-wrap { margin: 1rem 0 2rem; }
+.nm-map { width: 100%; z-index: 0; }
+.nm-map--offline { background: #f0e2cf; }
+.nm-map__hint { margin: .6rem 0 0; font-size: .8rem; }
+.nm-pin__dot { display: block; width: 22px; height: 22px; border-radius: 50%; background: #b5502a; border: 3px solid #262b1c; box-sizing: border-box; }
+.nm-popup { display: flex; gap: .75rem; text-decoration: none; color: inherit; }
+.nm-popup img { width: 64px; height: 64px; object-fit: cover; flex: none; }
+.nm-popup__body span, .nm-popup__body strong { display: block; }
+.leaflet-popup-content { margin: 12px; }
+.leaflet-popup-content p { margin: 0; }
+
+/* ---------- Resource list ---------- */
+.resource-list { list-style: none; padding: 0; margin: 0 0 2rem; max-width: none !important; }
+.resource { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 1rem 0; align-items: start; }
+.resource__title, .resource__meta, .resource__note { margin: 0; max-width: none !important; }
+.jump-links { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 0; }
+.jump-links a { padding: .5rem 1rem; text-decoration: none; }
+
+/* ---------- Accordion ---------- */
+.accordion-list { margin-bottom: 2rem; }
+.accordion-item summary { cursor: pointer; list-style: none; padding: 1rem 0; }
+.accordion-item summary::-webkit-details-marker { display: none; }
+.accordion-item__body { padding: 0 0 1rem 2.5rem; }
+
+/* ---------- Educator cards / steps ---------- */
+.edu-grid, .steps { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
+.edu-card, .step { padding: 1.4rem; }
+.edu-card h3, .step h3 { margin-top: .4rem; }
+.edu-card p, .step p { max-width: none !important; }
+.edu-card__meta, .edu-card__soon { display: block; }
+@media (min-width: 768px) { .edu-grid, .steps { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Contact ---------- */
+.contact-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; margin: 1rem 0 2rem; }
+.contact-card, .contact-form-wrap { padding: 1.75rem; }
+.contact-card h2, .contact-form-wrap h2 { margin-top: 0; }
+.contact-card__list { list-style: none; padding: 0; margin: 1.25rem 0 0; max-width: none !important; }
+.contact-card__list li { display: flex; gap: .75rem; align-items: baseline; padding: .55rem 0; }
+.contact-card__list i { width: 1.25rem; text-align: center; flex: none; }
+.interest-form { display: grid; gap: 1rem; max-width: none; }
+.interest-form label { display: block; }
+.interest-form input[type="text"], .interest-form input[type="email"], .interest-form textarea { display: block; width: 100%; margin-top: .3rem; padding: .6rem .75rem; font: inherit; }
+.interest-form__row { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+.interest-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.interest-form .check { display: flex; gap: .6rem; align-items: center; }
+.interest-form button { justify-self: start; }
+.interest-form__status { margin: 0; }
+@media (min-width: 600px) { .interest-form__row { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .contact-grid { grid-template-columns: 1fr 1.4fr; align-items: start; } }
+
+/* ---------- Narrator page ---------- */
+.narrator { display: grid; gap: 2rem; grid-template-columns: 1fr; margin: 1rem 0 2rem; }
+.narrator__portrait { display: block; width: 100%; max-width: 20rem; aspect-ratio: 1 / 1; object-fit: cover; }
+.narrator__main > *:first-child { margin-top: 0; }
+.media-slot { position: relative; aspect-ratio: 16 / 9; width: 100%; margin-bottom: 1.5rem; }
+.media-slot iframe, .media-slot__placeholder { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.media-slot__placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; text-align: center; }
+.media-slot__placeholder i { font-size: 2.5rem; }
+.facts { margin: 1rem 0; }
+.facts dt { margin-top: .75rem; }
+.facts dd { margin: 0; }
+.tag { display: inline-block; padding: .15rem .6rem; margin: 0 .35rem .35rem 0; }
+.archive-list { list-style: none; padding: 0; }
+.archive-list li { padding: .5rem 0; }
+.transcript summary { cursor: pointer; padding: .75rem 0; }
+@media (min-width: 900px) { .narrator { grid-template-columns: 17rem 1fr; gap: 3rem; } }
+
+/* ---------- Footer ---------- */
+.site-footer__inner { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; }
+.site-footer__nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-content: flex-start; }

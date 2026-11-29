@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Abstract desert horizon (placeholder artwork)">
+  <!--
+    PLACEHOLDER ARTWORK for the page headers.
+    To replace: drop a real photo (JPG) into assets/images/ and change the
+    "header-image:" line at the top of each page (see README.md).
+  -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F3820"/>
+      <stop offset="0.55" stop-color="#46502D"/>
+      <stop offset="1" stop-color="#B5502A"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2F3820" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#2F3820" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="700" fill="url(#sky)"/>
+  <circle cx="1180" cy="400" r="190" fill="#C6966A" opacity="0.85"/>
+  <circle cx="1180" cy="400" r="260" fill="#C6966A" opacity="0.18"/>
+  <path d="M0 470 L180 420 L330 440 L470 395 L640 450 L800 410 L980 455 L1160 405 L1330 440 L1480 410 L1600 435 L1600 700 L0 700 Z" fill="#8F3E1C" opacity="0.75"/>
+  <path d="M0 540 L140 505 L310 530 L520 490 L720 535 L930 500 L1130 540 L1340 505 L1600 530 L1600 700 L0 700 Z" fill="#B5502A"/>
+  <path d="M0 600 L220 575 L460 600 L700 570 L960 605 L1220 575 L1430 600 L1600 585 L1600 700 L0 700 Z" fill="#C6966A"/>
+  <path d="M0 655 L300 640 L640 662 L1000 640 L1320 660 L1600 645 L1600 700 L0 700 Z" fill="#F0E2CF"/>
+  <rect width="1600" height="700" fill="url(#glow)"/>
+</svg>

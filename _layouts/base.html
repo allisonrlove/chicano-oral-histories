@@ -7,12 +7,12 @@
     
     <div class="page-wrap">
       
-    {% include nav/nav-unm-strip.html %}
     {% include nav/nav-top.html %}
 
     {% assign headerimage = page.header-image %}
     {% assign headertitle = page.header-title | default: page.title %}
-    {% assign headersubtitle = page.header-subtitle %}
+    {% assign headersubtitle = page.header-subtitle | default: page.role %}
+    {% assign headereyebrow = page.header-eyebrow | default: page.placename %}
     {% assign headerheight = page.header-height %}
     {% assign headerposition = page.header-position %}
     
@@ -22,7 +22,7 @@
         image-path = headerimage
         title = headertitle
         subtitle = headersubtitle
-        eyebrow = page.header-eyebrow
+        eyebrow = headereyebrow
         divider = page.header-divider
         height = headerheight                
         tier = page.header-tier
@@ -39,7 +39,6 @@
     
 
     <div class="container">
-      {% if page.farmer-name %}{% include layout/farmer-metadata.html %}{% endif %}
       {{ content }}
     </div> <!-- /container -->
 

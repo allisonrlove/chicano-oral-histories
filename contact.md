@@ -1,24 +1,46 @@
 ---
-title: Contact Us
-homepage: TRUE
+# =============================================================================
+# CONTACT US
+#
+# HOW TO EDIT
+#  - "info:" below is the card on the left. Replace the placeholders with real
+#    details. Delete any line you don't need.
+#  - The form on the right is a MOCK-UP and does not send anything yet. How to
+#    connect it is explained in _includes/forms/interest-form.html.
+# =============================================================================
 layout: base
-position: 1
-summary: ""
-thumbnail: assets/images/Plants.jpg
-date: 2026-01-20
-header-image: assets/images/Plants.jpg
-header-title: Contact Us
-header-subtitle: For questions about the project, interviews, archives, or student work, contact a member of the project team.
-header-height: 45vh
-header-position: center center
-header-zoom: cover
-header-tier: section
+title: Contact Us
+summary: "Contact the Women’s Work in New Mexico oral history project team."
+
+header-image: /assets/images/hero-placeholder.svg
+header-tier: banner
+header-eyebrow: Chicana/o Studies Oral History Project
+header-subtitle: Questions, ideas or a story to share? We’d love to hear from you.
+
+info:
+  email: project-email@example.edu
+  office: "Chicana/o Studies Department, University of New Mexico, Albuquerque, NM"
+  social:
+    - { icon: instagram, label: "@project_handle", url: "https://instagram.com/" }
+    - { icon: facebook, label: "Project page", url: "https://facebook.com/" }
 ---
 
-<h1 class="sr-only">Contact Us</h1>
+<div class="contact-grid">
+  <div class="contact-card">
+    <h2>Get in touch</h2>
+    <p>Placeholder text. Add a sentence about what to contact the project for: questions, press, teaching with the materials, or sharing a story.</p>
+    <ul class="contact-card__list">
+      <li><i class="fa-solid fa-envelope" aria-hidden="true"></i><a href="mailto:{{ page.info.email }}">{{ page.info.email }}</a></li>
+      <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span>{{ page.info.office }}</span></li>
+      {% for s in page.info.social %}
+      <li><i class="fa-brands fa-{{ s.icon }}" aria-hidden="true"></i><a href="{{ s.url }}">{{ s.label }}</a></li>
+      {% endfor %}
+    </ul>
+  </div>
 
-
-{% assign about_page = site.pages | where: "path", "research-team.md" | first %}
-{% assign contacts = about_page.team-members | where: "contact", true %}
-
-{% include nav/contact-list.html contacts=contacts %}
+  <div class="contact-form-wrap">
+    <h2>Stay informed</h2>
+    <p>Tell us a little about yourself and we’ll keep you posted as interviews are released.</p>
+    {% include forms/interest-form.html %}
+  </div>
+</div>

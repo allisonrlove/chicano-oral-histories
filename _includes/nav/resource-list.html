@@ -1,0 +1,21 @@
+{% comment %}
+  RESOURCE LIST  (made for this site)
+  A tidy list of books, articles, archives and films with a type tag on each.
+
+  Usage:  {% include nav/resource-list.html items=page.bibliography %}
+
+  Each item can have:  title, author, year, type, note, url
+  "type" is a short label shown as a tag, e.g. Book, Article, Archive, Film.
+{% endcomment %}
+<ul class="resource-list">
+  {% for r in include.items %}
+  <li class="resource">
+    <span class="resource__type">{{ r.type | default: "Item" }}</span>
+    <div class="resource__main">
+      <h4 class="resource__title">{% if r.url %}<a href="{{ r.url }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h4>
+      <p class="resource__meta">{{ r.author }}{% if r.author and r.year %} &middot; {% endif %}{{ r.year }}</p>
+      {% if r.note %}<p class="resource__note">{{ r.note }}</p>{% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>

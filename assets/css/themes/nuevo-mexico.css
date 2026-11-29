@@ -1,0 +1,731 @@
+/*****************************************************************************
+THEME: NUEVO MEXICO
+Site theme for the Women's Work in New Mexico oral history project.
+
+HOW THIS FILE WORKS
+  Xanthan's own stylesheets (base.css, typography.css, nav.css, components.css)
+  are left untouched. This file loads AFTER them (see _config.yml: theme_css)
+  and overrides their colors, fonts and a few component styles.
+
+  Want to change the look of the whole site?
+    1. Colors: edit the values in "1. PALETTE" below. Everything else follows.
+    2. Fonts:  edit "2. FONTS" below (and the Google Fonts <link> in
+               _includes/html/html-head.html if you pick new fonts).
+    3. Anything else: scroll down; each section is labeled.
+
+PALETTE
+  Based on the earthy "palette 2" (blue, pale gray, terracotta, dark olive,
+  sand), lightly deepened so that text, links and buttons pass WCAG AA
+  contrast (4.5:1) on the backgrounds they sit on.
+*****************************************************************************/
+
+
+/*****************************************************************************
+1. PALETTE: change colors here
+*****************************************************************************/
+:root {
+  /* Named colors */
+  --ink:             #262B1C;   /* body text */
+  --olive-deep:      #2F3820;   /* nav, footer, dark bands, headings */
+  --olive:           #46502D;   /* secondary accents */
+  --terracotta:      #B5502A;   /* main accent: buttons, kickers, rules */
+  --terracotta-dark: #8F3E1C;   /* hover state, small accent text */
+  --blue:            #2B6A9E;   /* links */
+  --blue-deep:       #1F5280;
+  --sand:            #C6966A;   /* decorative accent, accents on dark */
+  --sand-light:      #F0E2CF;   /* warm tinted band */
+  --mist:            #E6EBEC;   /* cool tinted band */
+  --cream:           #FBF7F0;   /* page background */
+  --rule:            rgba(47, 56, 32, 0.16);  /* hairlines */
+
+  /* Xanthan's palette names, re-pointed to this palette so that every
+     Xanthan component (cards, footnotes, maps...) picks up the new colors. */
+  --sage-pale:       var(--mist);
+  --sage:            var(--olive);
+  --sage-deep:       var(--olive-deep);
+  --sage-dark:       #232B17;
+  --warm-white:      var(--cream);
+  --warm-light:      #F5EEE3;
+  --golden-wash:     var(--sand-light);
+  --golden-clay:     var(--sand);
+  --golden-clay-dark: var(--terracotta-dark);
+  --amber:           var(--terracotta);
+
+  /* Semantic colors: what the site actually uses */
+  --bg-page:         var(--cream);
+  --bg-card:         #FFFFFF;
+  --bg-accent:       var(--sand-light);
+  --bg-code:         var(--mist);
+  --bg-nav:          var(--cream);
+
+  --text-body:       var(--ink);
+  --bs-body-color:   var(--ink);
+  --text-on-dark:    var(--cream);
+  --text-muted:      #5A5F4B;
+
+  --accent-primary:  var(--terracotta);
+  --accent-border:   var(--sand);
+  --interactive-hover: var(--terracotta-dark);
+  --info:            var(--blue);
+  --border-light:    var(--rule);
+
+  --shadow-sm:       0 1px 3px rgba(38, 43, 28, 0.08);
+  --shadow-md:       0 4px 14px rgba(38, 43, 28, 0.08);
+  --shadow-lg:       0 10px 28px rgba(38, 43, 28, 0.14);
+  --shadow-hover:    0 10px 28px rgba(143, 62, 28, 0.22);
+
+  --radius-sm:       3px;
+  --radius-md:       6px;
+  --radius-lg:       10px;
+
+
+/*****************************************************************************
+2. FONTS: Xanthan's preset fonts are replaced here
+   Newsreader (headings) is an editorial serif; Public Sans (body) is a clean,
+   highly readable sans-serif. Both load from the <link> in html-head.html.
+*****************************************************************************/
+  --font-heading:     'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-serif:       'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-body:        'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono:        'Public Sans', system-ui, sans-serif;  /* small caps-style labels */
+  --font-handwriting: 'Newsreader', Georgia, serif;
+}
+
+
+/*****************************************************************************
+3. PAGE BASICS: text, headings, links, layout width
+*****************************************************************************/
+html, body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Pages are a little wider than Xanthan's default so cards can breathe.
+   Running text is kept to a comfortable line length (see below). */
+.container {
+  max-width: 64rem;
+  padding: 2.25rem clamp(1.1rem, 4vw, 2rem) 0;   /* breathing room under the banner */
+}
+
+.section-alt .container,
+.section-cool .container,
+.section-warm .container { padding-top: 0; }
+
+.container > p,
+.container > ul,
+.container > ol,
+.container > h2,
+.container > h3,
+.container > h4,
+.container > h5,
+.container > blockquote {
+  max-width: 46rem;
+}
+
+p {
+  text-align: left;               /* Xanthan justifies text; left-aligned reads better */
+  line-height: 1.72;
+}
+
+ul, ol { font-size: 1rem; }
+
+h1, h2, h3, h4, h5 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+h1 { color: var(--olive-deep); font-size: clamp(2.3rem, 5vw, 3.2rem); font-weight: 600; line-height: 1.1; }
+h2 { color: var(--olive-deep); font-size: clamp(1.8rem, 3.6vw, 2.4rem); font-weight: 600; line-height: 1.15; margin-top: 3rem; }
+h3 { color: var(--ink);        font-size: 1.45rem; font-weight: 600; line-height: 1.25; }
+h4 { color: var(--ink); }
+h5 {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--terracotta-dark);
+}
+
+a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  border-bottom: 0;
+}
+a:visited { color: var(--blue); border-bottom: 0; }
+a:hover, a:focus { color: var(--terracotta-dark); }
+
+hr {
+  height: 0;
+  margin: 3rem 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+}
+
+strong { font-weight: 600; }
+
+::selection { background: var(--sand-light); color: var(--ink); }
+
+/* Small label above a heading. Use in Markdown with:   Label text
+                                                        {: .eyebrow} */
+.eyebrow {
+  margin: 3rem 0 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+.eyebrow + h2, .eyebrow + h1 { margin-top: 0; }
+
+/* A larger opening paragraph.  Use:   Paragraph text
+                                       {: .lede} */
+.lede {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.4vw, 1.5rem);
+  line-height: 1.5;
+  color: var(--olive-deep);
+}
+
+/* Decorative first letter.  Use:   Paragraph text
+                                    {: .dropcap} */
+.dropcap::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-heading);
+  font-size: 4.4em;
+  font-weight: 600;
+  line-height: 0.78;
+  color: var(--terracotta);
+}
+
+
+/*****************************************************************************
+4. NAVIGATION BAR (overrides nav.css, which uses !important)
+*****************************************************************************/
+.navbar.bg-body-tertiary,
+.navbar {
+  position: sticky;
+  top: 0;
+  padding: 0.55rem clamp(1rem, 3vw, 2rem);
+  font-family: var(--font-body);
+  color: var(--ink) !important;
+  background-color: rgba(251, 247, 240, 0.96) !important;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 1px 0 rgba(181, 80, 42, 0.0);
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  max-width: none;
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em;
+  color: var(--olive-deep) !important;
+}
+.navbar-brand::before {          /* small terracotta diamond mark */
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.65rem;
+  background: var(--terracotta);
+  transform: rotate(45deg);
+}
+.navbar-brand:hover { color: var(--terracotta-dark) !important; }
+
+.navbar-nav { gap: 0.1rem; }
+
+.nav-link {
+  padding: 0.5rem 0.7rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink) !important;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+}
+.nav-link:visited { color: var(--ink) !important; }
+.nav-link:hover,
+.nav-link:focus {
+  color: var(--terracotta-dark) !important;
+  background: transparent;
+  border-color: var(--sand);
+}
+.nav-link.active,
+.nav-link.active:visited,
+.nav-link.active:hover,
+.nav-link.active:focus {
+  color: var(--terracotta-dark) !important;
+  border-bottom: 2px solid var(--terracotta);
+}
+
+.navbar-toggler { border-color: var(--olive-deep); }
+.navbar-toggler:focus { box-shadow: 0 0 0 0.2rem rgba(181, 80, 42, 0.3); }
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%232F3820' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+@media (max-width: 991.98px) {
+  .nav-link { padding: 0.65rem 0.25rem; }
+  .nav-link.active,
+  .nav-link.active:visited,
+  .nav-link.active:hover,
+  .nav-link.active:focus {
+    border-bottom: 2px solid transparent;
+    border-left: 3px solid var(--terracotta);
+    padding-left: 0.75rem;
+  }
+}
+
+
+/*****************************************************************************
+5. PAGE HEADERS / HERO (the "header-image" banner at the top of each page)
+*****************************************************************************/
+.header-studio {
+  background: var(--olive-deep);
+  min-height: 24rem;
+}
+.header-studio--hero    { height: clamp(30rem, 78vh, 46rem); }
+.header-studio--section { height: clamp(20rem, 42vh, 28rem); }
+.header-studio--banner  { height: auto; min-height: 15rem; }
+
+.header-studio-bg { opacity: 1; }
+.header-studio-bg--photo { filter: none; }
+
+.header-studio-grid { display: none; }
+
+/* Dark wash so the white text is readable on any photo you add later */
+.header-studio::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(90deg, rgba(47, 56, 32, 0.82) 0%, rgba(47, 56, 32, 0.45) 55%, rgba(47, 56, 32, 0.1) 100%);
+}
+.header-studio::after {
+  height: 38%;
+  background: linear-gradient(to bottom, transparent, rgba(35, 43, 23, 0.7));
+}
+
+.header-studio-content,
+.header-studio--section .header-studio-content,
+.header-studio--banner .header-studio-content {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.1rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.header-studio-eyebrow {
+  margin-bottom: 1.1rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--sand-light);
+}
+.header-studio-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 2.5rem;
+  height: 2px;
+  margin-right: 0.9rem;
+  vertical-align: middle;
+  background: var(--sand);
+}
+
+.header-studio h1,
+.header-studio--hero h1,
+.header-studio--section h1,
+.header-studio--banner h1 {
+  max-width: 16ch;
+  margin: 0 0 0.7rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 7.5vw, 5.2rem);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--cream);
+  text-indent: 0;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.3);
+}
+.header-studio--section h1,
+.header-studio--banner h1 {
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  max-width: 24ch;
+}
+
+.header-studio p {
+  max-width: 34rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: rgba(251, 247, 240, 0.92);
+  text-align: left;
+}
+
+.header-studio-divider-line { background: rgba(251, 247, 240, 0.4); }
+.header-studio-divider span { font-family: var(--font-body); color: var(--sand-light); }
+.header-studio-caption { font-family: var(--font-body); }
+
+
+/*****************************************************************************
+6. SECTION BANDS (layout/section.html: tinted full-width strips)
+*****************************************************************************/
+.section-alt,
+.section-cool,
+.section-warm {
+  width: 100%;
+  margin: clamp(2.5rem, 6vw, 4rem) 0;
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+.section-alt  { background: var(--sand-light); }
+.section-cool { background: var(--mist); }
+.section-warm {
+  color: var(--cream);
+  background:
+    radial-gradient(circle at 92% 8%, rgba(198, 150, 106, 0.18), transparent 38%),
+    var(--olive-deep);
+}
+
+.section-alt .container > :first-child,
+.section-cool .container > :first-child,
+.section-warm .container > :first-child { margin-top: 0; }
+
+.section-warm h2,
+.section-warm h3 { color: var(--sand-light); }
+.section-warm .eyebrow { color: var(--sand); }
+.section-warm p { color: rgba(251, 247, 240, 0.92); }
+.section-warm a, .section-warm a:visited { color: var(--sand-light); }
+.section-warm a:hover { color: #fff; }
+.section-cool h2 { color: var(--blue-deep); }
+
+/* Pairs of paragraphs/cards in a band get a little less top margin */
+.section-alt .container > :last-child,
+.section-cool .container > :last-child,
+.section-warm .container > :last-child { margin-bottom: 0; }
+
+
+/*****************************************************************************
+7. CARDS (nav/card.html and nav/card-grid.html)
+*****************************************************************************/
+.card-grid {
+  gap: clamp(1rem, 2.4vw, 1.6rem);
+  margin: 1.5rem 0 3rem;
+}
+
+.card {
+  height: 100%;
+  opacity: 1;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--terracotta);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.card:hover {
+  border-color: var(--rule);
+  border-top-color: var(--olive);
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-4px);
+}
+.card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+}
+.card-img-top {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  background: var(--mist);
+}
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.5rem;
+}
+.card h3,
+.card .card-title {
+  margin: 0.2rem 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--olive-deep);
+}
+.card a h3 { color: var(--olive-deep); }
+.card-text,
+.card a p.card-text {
+  margin-bottom: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.card-detail { font-style: normal; font-size: 0.9rem; color: var(--text-muted); }
+
+/* Optional icon at the top of a card.  In a card's data add:  icon: users
+   Browse names at https://fontawesome.com/icons (free "solid" icons). */
+.card-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.9rem;
+  font-size: 1.2rem;
+  color: var(--terracotta-dark);
+  background: var(--sand-light);
+  border-radius: 50%;
+  transition: background var(--transition-normal), color var(--transition-normal);
+}
+.card:hover .card-icon { background: var(--terracotta); color: #fff; }
+
+/* "Explore" arrow on linked cards */
+.card > a .card-body::after {
+  content: 'Explore \2192';
+  margin-top: auto;
+  padding-top: 1.1rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+
+
+/*****************************************************************************
+8. TEAM LIST (nav/team-list.html)
+*****************************************************************************/
+.team-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: clamp(1rem, 2.4vw, 1.6rem);
+  margin: 1.5rem 0 3rem;
+}
+.team-member {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--terracotta);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+.team-member:last-child { border-bottom: 1px solid var(--rule); }
+.team-member__photo {
+  width: 9rem;
+  height: 9rem;
+  object-fit: cover;
+  background: var(--mist);
+  border: 4px solid var(--sand-light);
+  border-radius: 50%;
+}
+.team-member__name {
+  margin: 0;
+  font-size: 1.4rem;
+  color: var(--olive-deep);
+}
+.team-member__name a { color: inherit; }
+.team-member__org {
+  margin: 0.3rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+.team-member__role {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+
+/*****************************************************************************
+9. CONTACT LIST, ALERTS, BUTTONS, QUOTES
+*****************************************************************************/
+.contact-list__item {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--terracotta);
+}
+.contact-list__item h3 { margin-top: 0; color: var(--olive-deep); }
+
+.alert {
+  max-width: 46rem;
+  padding: 1.1rem 1.4rem;
+  font-size: 0.98rem;
+  border: 0;
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius-sm);
+}
+.alert p:last-child { margin-bottom: 0; }
+.alert-info    { color: var(--ink); background: var(--mist); border-color: var(--blue); }
+.alert-warning { color: var(--ink); background: var(--sand-light); border-color: var(--terracotta); }
+.alert-success { color: var(--ink); background: #E4EAD6; border-color: var(--olive); }
+.alert-heading { margin: 0 0 0.3rem; font-size: 1.1rem; color: var(--olive-deep); }
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.8em 1.6em;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: var(--terracotta);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+}
+.btn-primary:hover,
+.btn-secondary:hover {
+  background: var(--terracotta-dark);
+  box-shadow: var(--shadow-md);
+}
+
+blockquote {
+  max-width: 46rem;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  color: var(--olive-deep);
+  background: var(--sand-light);
+  border-left: 4px solid var(--terracotta);
+}
+blockquote::before { color: var(--terracotta); }
+
+/* Pullquote (typography/pullquote.html): big editorial sentence */
+.pullquote {
+  float: none;
+  width: auto;
+  max-width: 44rem;
+  margin: 3rem 0;
+  padding: 0.2rem 0 0.2rem 1.6rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--olive-deep);
+  background: transparent;
+  border: 0;
+  border-left: 4px solid var(--terracotta);
+}
+.pullquote p {
+  margin: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+}
+
+
+/*****************************************************************************
+10. PAGE-SPECIFIC BLOCKS (used by the pages' own HTML; see README.md)
+*****************************************************************************/
+
+/* Ethics page: numbered principle blocks */
+.principles { counter-reset: principle; margin: 1.5rem 0 3rem; }
+.principle {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--rule);
+  counter-increment: principle;
+}
+.principle:last-child { border-bottom: 1px solid var(--rule); }
+.principle::before {
+  content: counter(principle, decimal-leading-zero);
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--terracotta);
+}
+.principle > * { grid-column: 2; }
+.principle h3 { margin: 0 0 0.6rem; font-size: 1.5rem; color: var(--olive-deep); }
+.principle p { max-width: 42rem; margin-bottom: 0; }
+
+/* Placeholder panel, e.g. where a map or form will go */
+.placeholder-panel {
+  display: grid;
+  place-items: center;
+  min-height: 16rem;
+  margin: 1.5rem 0 3rem;
+  padding: 2rem;
+  text-align: center;
+  color: var(--text-muted);
+  background:
+    repeating-linear-gradient(135deg, rgba(198, 150, 106, 0.1) 0 12px, transparent 12px 24px),
+    var(--mist);
+  border: 2px dashed var(--sand);
+  border-radius: var(--radius-md);
+}
+.placeholder-panel i { display: block; margin-bottom: 0.6rem; font-size: 2rem; color: var(--terracotta); }
+.placeholder-panel p { margin: 0; max-width: 28rem; text-align: center; }
+
+/* Placeholder list items on Materials / For Educators */
+.placeholder-list li { color: var(--text-muted); }
+
+
+/*****************************************************************************
+11. FOOTER
+*****************************************************************************/
+footer.site-footer {
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.1rem, 4vw, 2rem);
+  color: var(--cream);
+  background: var(--olive-deep);
+  border-top: 4px solid var(--terracotta);
+}
+.site-footer__inner { max-width: 64rem; }
+.site-footer__brand {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-style: normal;
+  font-weight: 500;
+  color: var(--cream);
+}
+.site-footer__brand:visited { color: var(--cream); }
+.site-footer__brand:hover { color: var(--sand); }
+.site-footer__credit { color: rgba(251, 247, 240, 0.78); }
+.site-footer__credit a,
+.site-footer__credit a:visited { color: var(--sand-light); text-decoration: underline; }
+.site-footer__credit a:hover { color: #fff; }
+
+
+/*****************************************************************************
+12. SMALL TWEAKS
+*****************************************************************************/
+@media (max-width: 768px) {
+  .principle { grid-template-columns: 2.6rem minmax(0, 1fr); column-gap: 0.6rem; }
+  .principle::before { font-size: 1.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card, .card:hover { transition: none; transform: none; }
+}
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
