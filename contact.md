@@ -1,24 +1,39 @@
 ---
-title: Contact Us
-homepage: TRUE
+# =============================================================================
+# CONTACT US
+#
+# HOW TO EDIT
+#  - "contacts:" below lists the people/emails shown on this page.
+#      title: name or office    summary: role    email: address (required)
+#  - Replace the placeholder email with a real address.
+#  - To add a contact, copy a block. To remove one, delete its block.
+#  - The interest form will go where the dashed "Interest form" box is. Ask a
+#    developer to embed the form (for example a Google Form or Microsoft Form).
+# =============================================================================
 layout: base
-position: 1
-summary: ""
-thumbnail: assets/images/Plants.jpg
-date: 2026-01-20
-header-image: assets/images/Plants.jpg
-header-title: Contact Us
-header-subtitle: For questions about the project, interviews, archives, or student work, contact a member of the project team.
-header-height: 45vh
-header-position: center center
-header-zoom: cover
-header-tier: section
+title: Contact Us
+summary: "Contact the Women’s Work in New Mexico oral history project team."
+
+header-image: /assets/images/hero-placeholder.svg
+header-tier: banner
+header-eyebrow: Chicana/o Studies Oral History Project
+
+contacts:
+  - title: Project Contact
+    summary: Chicana/o Studies Department, University of New Mexico
+    description: "[Add a sentence about what to contact us for.]"
+    email: project-email@example.edu
 ---
 
-<h1 class="sr-only">Contact Us</h1>
+## Get in Touch
 
+{% include nav/contact-list.html contacts=page.contacts %}
 
-{% assign about_page = site.pages | where: "path", "research-team.md" | first %}
-{% assign contacts = about_page.team-members | where: "contact", true %}
+## Stay Informed
 
-{% include nav/contact-list.html contacts=contacts %}
+<div class="placeholder-panel">
+  <div>
+    <i class="fa-regular fa-pen-to-square" aria-hidden="true"></i>
+    <p><strong>Interest form</strong><br>An interest form will be added here.</p>
+  </div>
+</div>

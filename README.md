@@ -1,120 +1,78 @@
-# Farming the Middle Rio Grande
+# Women’s Work in New Mexico — Chicana/o Studies Oral History Project
 
-An oral history project documenting the people growing food along the Middle Rio Grande — their practices, family histories, land relationships, market realities, and visions for more resilient local food systems.
+Website for the University of New Mexico Chicana/o Studies Department’s oral history project. It is a [Xanthan](https://xanthan-web.github.io/) (Jekyll) site, so every page is a plain text file you can edit in the GitHub web editor — no coding needed for everyday changes.
 
-**Live site:** [fwgibbs.github.io/oral-histories](https://fwgibbs.github.io/oral-histories/) *(update with actual URL)*
+> This is a mock-up. Wording marked `[in brackets]` or “Placeholder” is a stand-in to be replaced.
 
----
+## Quick guide: how to change things
 
-## About the Project
+| I want to… | Edit this file |
+|---|---|
+| Change the site title, tagline or description | `_config.yml` |
+| Add, rename or reorder menu tabs | `_data/nav-top.yml` |
+| Change the home page banner, text or cards | `index.md` |
+| Add or edit team members | `team.md` |
+| Add oral history narrators / cards | `oral-histories.md` |
+| Edit the ethics practices | `ethics.md` |
+| Add contact people, later the interest form | `contact.md` |
+| Add bibliography, research materials, reading list | `materials.md` |
+| Add discussion questions, syllabi, assignments | `educators.md` |
+| Change the footer | `_includes/layout/footer.html` |
+| Change colors or fonts | `assets/css/themes/nuevo-mexico.css` (sections 1 and 2) |
+| Replace images | put the file in `assets/images/` and update the path in the page |
 
-Interviews were conducted by students in **GEOG-589: Qualitative Methods** (Fall 2025). Web profiles were written and published by students in **SUST-364: Local Food Systems Practicum** (Spring 2026). Oral history recordings are archived in the [UNM Digital Repository](https://digitalrepository.unm.edu/).
+Every page starts with a comment box (lines beginning `#`) explaining how to edit it. The part between the two `---` lines is the page’s settings (banner, cards, people). Everything below is the page text, written in [Markdown](https://www.markdownguide.org/basic-syntax/).
 
-The site is built on [Xanthan](https://xanthan-web.github.io/xanthan/), a Jekyll-based framework for digital scholarship.
+> The project description, historical context and ethics wording come straight from the project documents. Please don’t change them without the team’s approval.
 
----
+### Add a new page
 
-## Adding a Farmer Profile
+1. Copy an existing page (e.g. `materials.md`) and rename it, e.g. `partners.md`.
+2. Change `title:` and the text.
+3. Add it to the menu in `_data/nav-top.yml` with `url: /partners`.
 
-Each farmer gets a folder inside `farmer-profiles/`:
-
-```
-farmer-profiles/
-  firstname-lastname/
-    index.md        ← the profile page
-    images/         ← photos for this profile
-    audio/          ← audio clips for this profile
-```
-
-### Frontmatter fields
-
-Copy this block to the top of a new `index.md` and fill it in:
-
-```yaml
----
-title: Farmer Name
-farmer-name: Farmer Name
-farmer-sort-name: Lastname, Firstname
-farm: Farm Name
-interviewer: Interviewer Name or Anonymous
-webpage-authors:
-    - Student One
-    - Student Two
-interview-date: 2025-11-01
-webpage-date: 2026-05-01
-repository-link: https://digitalrepository.unm.edu/...
-webpage-class: SUST-364, Spring 2026
-interview-class: GEOG-589, Fall 2025
-layout: scrollstory
-thumbnail: images/filename.jpg
-thumbnail-position: center center
-summary: One or two sentence description shown on the profiles index.
-header-image: images/filename.jpg
-header-position: center center
-geo: [35.68, -106.10]
-placename: New Mexico
-tags:
-    - sustainability
----
-```
-
-### Content components
-
-Inside the page body, use these includes to add media and pull quotes:
+### Useful snippets
 
 ```liquid
-{% include images/figure.html class="right" width="45%"
-   image-path="images/photo.jpg" caption="Caption text." %}
+{% include layout/section.html style="warm" %}   <!-- start a colored band: alt, cool or warm -->
+...content...
+{% include layout/section-end.html %}            <!-- end the band -->
 
-{% include typography/aside.html class="right"
-   text="A pull quote from the farmer." %}
-
-{% include media/audio.html src="audio/clip.mp3" %}
+{% include typography/pullquote.html text="A highlighted quote." %}
+{% include typography/alert.html class="info" title="Heads up" text="A callout box." %}
 ```
 
-`class` can be `right`, `left`, or `center`. Blockquotes use standard Markdown (`>`).
+Add `{: .lede}` on the line after a paragraph for larger intro text, or `{: .dropcap}` for a large first letter.
 
----
+## Design
 
-## Site Pages
+- **Palette:** olive green, terracotta, desert sand, sky blue and cream (from the project’s second color palette, slightly deepened so all text meets accessibility contrast).
+- **Fonts:** Newsreader (headings) and Public Sans (body), loaded from Google Fonts.
+- **Theme:** all of this lives in one file, `assets/css/themes/nuevo-mexico.css`, loaded by `theme_css: nuevo-mexico` in `_config.yml`. It overrides the Xanthan presets. To try a different look, copy that file, give it a new name and change `theme_css`.
 
-| File | Purpose |
-|------|---------|
-| `index.md` | Homepage |
-| `oral-histories.md` | List of all farmer profiles |
-| `farmer-profiles/index.md` | Full-width card grid of profiles |
-| `about.md` | Project description and team |
-| `contact.md` | Contact information |
-| `map.md` | Geographic map of farm locations |
-| `instructions.md` | Student editing guide (not in nav) |
+## What was added to Xanthan
 
----
+Existing Xanthan includes are used wherever possible (`nav/card-grid`, `nav/team-list`, `nav/contact-list`, `typography/alert`, `layout/header-image`, the top nav). New or changed pieces:
 
-## CSS Files
+- `assets/css/themes/nuevo-mexico.css` — the theme (new)
+- `_includes/layout/section.html`, `section-end.html` — colored page bands (new)
+- `_includes/typography/pullquote.html` — highlighted quote (new)
+- `_includes/nav/card.html` — optional `icon:` (Font Awesome name) on cards (changed)
+- `_includes/html/html-head.html` — loads the theme and fonts (changed)
+- `assets/images/hero-placeholder.svg`, `placeholder-portrait.svg` — placeholder art (new)
+- All content from the earlier farming oral history project was removed.
 
-Stylesheets live in `assets/css/`. Every page loads the core set; individual pages can add more via `css: filename.css` in frontmatter.
+## Planned features
 
-| File | Purpose |
-|------|---------|
-| `base.css` | Variables, reset, layout, header images, footer |
-| `typography.css` | Headings, body text, blockquotes, pullquotes |
-| `nav.css` | Top navigation bar |
-| `cards.css` | Farmer record cards, oral history list, contact list |
-| `backgrounds.css` | Scrollstory background image components |
-| `scrollstory.css` | Farmer profile page layout, figures, metadata card |
-| `home.css` | Homepage and about page components, team list |
-| `dark-energy.css` | Alternate dark theme (not loaded by default — instructional example) |
-| `simple-theme.css` | Minimal theme override starter (instructional example) |
+- **Interactive map** of narrators (Xanthan already includes `nav/map.html` and a `map` layout).
+- **Narrator pages** with interview video/audio, transcripts and archive materials.
+- **Interest form** on the Contact page.
 
----
+## Previewing locally
 
-## Running Locally
-
-```bash
+```
 bundle install
 bundle exec jekyll serve
 ```
 
-Then open `http://localhost:4000/oral-histories/`.
-
-Requires Ruby and Bundler. See the [Xanthan local preview guide](https://xanthan-web.github.io/xanthan/docs/getting-started/previewing-locally) for setup instructions.
+Then open http://127.0.0.1:4000. Edits made on GitHub are published automatically by GitHub Pages.

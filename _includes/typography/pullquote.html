@@ -1,0 +1,14 @@
+{% comment %}
+  Pullquote: editorial callout that highlights a key passage.
+  (Adapted from the Xanthan documentation site's typography/pullquote.html.)
+
+  Parameters:
+    - text: quote content (required, markdown supported)
+{% endcomment %}
+{% if include.text %}
+  <aside class="pullquote">
+    {{ include.text | markdownify }}
+  </aside>
+{% else %}
+  <div class="xanthan-warning">pullquote include needs a text parameter.</div>
+{% endif %}

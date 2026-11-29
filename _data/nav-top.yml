@@ -1,11 +1,17 @@
-- title: "About the Project"
-  url: /about
-- title: "Research Team"
-  url: /research-team
+# Links in the top menu, in order. To rename a tab, change its title.
+# To add a tab, copy a pair of lines (title + url). The url is the page's file
+# name without ".md" (e.g. team.md -> /team). Home is just "/".
+- title: "Home"
+  url: /
+- title: "Meet the Team"
+  url: /team
 - title: "Oral Histories"
   url: /oral-histories
-- title: "Farmer Profiles"
-  url: /farmer-profiles
+- title: "Ethics Practices"
+  url: /ethics
 - title: "Contact Us"
   url: /contact
-
+- title: "Materials"
+  url: /materials
+- title: "For Educators"
+  url: /educators

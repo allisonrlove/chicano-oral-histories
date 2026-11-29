@@ -7,7 +7,6 @@
     
     <div class="page-wrap">
       
-    {% include nav/nav-unm-strip.html %}
     {% include nav/nav-top.html %}
 
     {% assign headerimage = page.header-image %}
@@ -39,7 +38,6 @@
     
 
     <div class="container">
-      {% if page.farmer-name %}{% include layout/farmer-metadata.html %}{% endif %}
       {{ content }}
     </div> <!-- /container -->
 

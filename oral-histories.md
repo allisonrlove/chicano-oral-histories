@@ -1,22 +1,51 @@
 ---
-title: Oral Histories
+# =============================================================================
+# ORAL HISTORIES
+#
+# HOW TO EDIT
+#  - "narrators:" below makes the portrait cards. Each narrator is one block:
+#      title:     narrator's name
+#      summary:   a short line (e.g. their work or organization)
+#      thumbnail: portrait, e.g. /assets/images/jane-doe.jpg
+#      url:       the page about this narrator (e.g. /oral-histories/jane-doe).
+#                 Leave "url" out and the card simply won't be clickable yet.
+#  - To ADD a narrator: copy a block and paste it under the last one.
+#  - Each narrator's own page (interview video/audio, transcript, archive
+#    materials) can be a new .md file; copy this file as a starting point.
+#  - An interactive map (as on Chicana Voices Project) can be added later with the
+#    existing "nav/map.html" include and the "map" layout. Ask a developer.
+# =============================================================================
 layout: base
-date: 2025-09-30
-homepage: TRUE
-position: 1
-summary: ""
-thumbnail: assets/images/Goat.jpg
-header-image: assets/images/students-chispas.jpg
-header-title: Oral Histories
-header-subtitle: Oral history transcripts and audio are permanently preserved in the <a href = "https://digitalrepository.unm.edu/oralhistoriesoffarming/">Oral Histories of Farming along the Middle Rio Grande Collection</a> in the UNM Digital Repository.
-header-height: 45vh
-header-position: center center
-header-zoom: cover
-header-tier: section
+title: Oral Histories
+summary: "Interviews with Chicana women who shaped New Mexico through labor and community organizing."
+
+header-image: /assets/images/hero-placeholder.svg
+header-tier: banner
+header-eyebrow: Chicana/o Studies Oral History Project
+
+narrators:
+  - title: "[Narrator Name]"
+    summary: "Short description of this narrator."
+    thumbnail: /assets/images/placeholder-portrait.svg
+  - title: "[Narrator Name]"
+    summary: "Short description of this narrator."
+    thumbnail: /assets/images/placeholder-portrait.svg
+  - title: "[Narrator Name]"
+    summary: "Short description of this narrator."
+    thumbnail: /assets/images/placeholder-portrait.svg
 ---
 
-<h1 class="sr-only">Oral Histories</h1>
+{% include typography/alert.html class="info" title="Interviews coming soon" text="Data collection begins soon. Video and audio interviews, verified transcripts, and archive materials will be shared here as they are completed." %}
 
-{% assign farmer_pages = site.pages | where_exp: "p", "p.path contains 'farmer-profiles/'" | where_exp: "p", "p.path != 'farmer-profiles/index.md'" %}
+## Narrators
 
-{% include nav/oral-history-list.html histories=farmer_pages %}
+{% include nav/card-grid.html cards=page.narrators %}
+
+## Map
+
+<div class="placeholder-panel">
+  <div>
+    <i class="fa-solid fa-map-location-dot" aria-hidden="true"></i>
+    <p>An interactive map of narrators and places will appear here.</p>
+  </div>
+</div>

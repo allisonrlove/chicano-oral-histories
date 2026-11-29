@@ -1,0 +1,32 @@
+{% comment %}
+  Section Band: a full-width tinted or dark band behind a run of content.
+  (Adapted from the Xanthan documentation site's layout/section.html.)
+
+  Page content lives inside a centred .container. A band has to span the whole
+  window, so it closes that container, opens the band, and reopens the
+  container afterwards.
+
+  ALWAYS pair with layout/section-end.html. An unclosed band will swallow the
+  rest of the page.
+
+  Parameters:
+    - style: alt | cool | warm (default: alt)
+        alt  : warm sand tint
+        cool : pale gray-blue tint
+        warm : dark olive band, for a deliberate change of voice
+
+  Usage:
+    {% raw %}{% include layout/section.html style="cool" %}
+
+    ## A heading
+
+    Content here.
+
+    {% include layout/section-end.html %}{% endraw %}
+{% endcomment %}
+{% assign section_style = include.style | default: 'alt' %}
+{::nomarkdown}
+</div>
+<div class="section-{{ section_style }}">
+  <div class="container">
+{:/nomarkdown}
