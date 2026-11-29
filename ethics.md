@@ -14,7 +14,7 @@ layout: base
 title: Ethics Practices
 summary: "The ethical principles that guide the Women’s Work in New Mexico oral history project."
 
-header-image: /assets/images/hero-bold.svg
+header-image: /assets/images/hero-placeholder.svg
 header-tier: banner
 header-eyebrow: Chicana/o Studies Oral History Project
 ---

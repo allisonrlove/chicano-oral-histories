@@ -19,7 +19,7 @@ layout: base
 title: Materials
 summary: "Bibliography, research materials and a reading list for the Women’s Work in New Mexico oral history project."
 
-header-image: /assets/images/hero-bold.svg
+header-image: /assets/images/hero-placeholder.svg
 header-tier: banner
 header-eyebrow: Chicana/o Studies Oral History Project
 header-subtitle: Where to read, watch and dig deeper.

@@ -21,7 +21,7 @@ layout: base
 title: Meet the Team
 summary: "The researchers and collaborators behind the Women’s Work in New Mexico oral history project."
 
-header-image: /assets/images/hero-bold.svg
+header-image: /assets/images/hero-placeholder.svg
 header-tier: banner
 header-eyebrow: Chicana/o Studies Oral History Project
 header-subtitle: The people carrying this project forward.

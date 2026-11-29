@@ -23,5 +23,5 @@ defaults:
       type: "narrators"
     values:
       layout: narrator
-      header-image: /assets/images/hero-bold.svg
+      header-image: /assets/images/hero-placeholder.svg
       header-tier: banner

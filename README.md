@@ -53,7 +53,7 @@ Add `{: .lede}` on the line after a paragraph for larger intro text, or `{: .dro
   - `nuevo-mexico` (original): softer, editorial look (Newsreader + Public Sans).
   
   `nuevo-mexico-bold.css` imports the original and overrides it, so the original file is untouched. Both override the Xanthan presets.
-- **Two kinds of CSS:** `assets/css/site-components.css` holds the layout for the project’s custom components (map, portraits, timeline, etc.) and works under either theme. The theme files hold colors, fonts and mood.
+- **Two kinds of CSS:** `assets/css/site-components.css` holds the layout for the project’s custom components (map, portraits, resources, etc.) and works under either theme. The theme files hold colors, fonts and mood.
 
 ## What was added to Xanthan
 
@@ -62,16 +62,15 @@ Existing Xanthan includes are used wherever possible (`nav/card-grid`, `nav/team
 - `assets/css/themes/nuevo-mexico.css`, `nuevo-mexico-bold.css` — the themes (new)
 - `assets/css/site-components.css` — layout for the custom components below (new)
 - `_includes/layout/section.html`, `section-end.html` — colored page bands (new)
-- `_includes/layout/marquee.html` — scrolling keyword strip (new)
 - `_includes/nav/nm-map.html` — interactive New Mexico map (new; Xanthan’s `nav/map.html` is a generic world map)
 - `_includes/nav/portrait-grid.html` — compact narrator grid with filter chips (new)
 - `_includes/nav/resource-list.html` — structured materials lists (new)
-- `_includes/typography/timeline.html`, `accordion.html` — timeline and collapsible lists (new)
+- `_includes/typography/accordion.html` — collapsible lists (new)
 - `_includes/forms/interest-form.html` — interest form (new; a mock-up, not connected to anything yet)
 - `_layouts/narrator.html` — individual oral history page (new)
 - `_includes/nav/card.html` — optional `icon:` on cards (changed)
 - `_includes/html/html-head.html`, `_layouts/base.html`, `_includes/layout/footer.html` — fonts, Leaflet, theme, footer (changed)
-- `assets/images/hero-bold.svg`, `portrait-1..4.svg`, `hero-placeholder.svg`, `placeholder-portrait.svg` — placeholder art (new)
+- `assets/images/portrait-1..4.svg`, `hero-placeholder.svg`, `placeholder-portrait.svg` — placeholder art (new)
 - All content from the earlier farming oral history project was removed.
 
 ## Oral histories and the map
@@ -82,7 +81,6 @@ Existing Xanthan includes are used wherever possible (`nav/card-grid`, `nav/team
 
 ## Notes
 
-- The home page timeline is a short summary derived from the project text, not part of the original documents; delete that block in `index.md` if unwanted.
 - The interest form on the Contact page does not send anything yet.
 
 ## Previewing locally

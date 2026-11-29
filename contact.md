@@ -12,7 +12,7 @@ layout: base
 title: Contact Us
 summary: "Contact the Women’s Work in New Mexico oral history project team."
 
-header-image: /assets/images/hero-bold.svg
+header-image: /assets/images/hero-placeholder.svg
 header-tier: banner
 header-eyebrow: Chicana/o Studies Oral History Project
 header-subtitle: Questions, ideas or a story to share? We’d love to hear from you.

@@ -18,7 +18,7 @@ layout: base
 title: For Educators
 summary: "Discussion questions, suggested syllabi and sample assignments for teaching with the Women’s Work in New Mexico oral histories."
 
-header-image: /assets/images/hero-bold.svg
+header-image: /assets/images/hero-placeholder.svg
 header-tier: banner
 header-eyebrow: Chicana/o Studies Oral History Project
 header-subtitle: Bring these voices into your classroom.
