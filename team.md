@@ -27,7 +27,7 @@ header-eyebrow: Chicana/o Studies Oral History Project
 header-subtitle: The people carrying this project forward.
 
 team-members:
-  - title: Dr. Divana Olivas
+  - title: "[Name]"
     summary: Principal Investigator
     description: "Chicana/o Studies, University of New Mexico. [Add a short bio here.]"
     thumbnail: assets/images/portrait-1.svg
