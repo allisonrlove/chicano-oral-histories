@@ -3,7 +3,7 @@
 # HOME PAGE
 #
 # HOW TO EDIT
-#  - Top of the page (everything between the --- lines) = the banner and the cards.
+#  - Top of the page (everything between the --- lines) = the banner.
 #    Change the words after each colon. Lines starting with # are notes and are ignored.
 #  - To swap the banner picture: put a photo in assets/images/ and change the
 #    header-image line, e.g.  header-image: /assets/images/my-photo.jpg
@@ -23,64 +23,20 @@ header-eyebrow: Chicana/o Studies Oral History Project
 header-title: Women’s Work in New Mexico
 header-subtitle: Historical Perspectives and Contemporary Struggle
 
-# Cards near the bottom of the page.
-#   title: card heading     summary: short line under it
-#   url:   page it links to icon: a Font Awesome icon name (fontawesome.com/icons)
-# To add a card, copy a block of four lines. To remove one, delete its block.
-cards:
-  - title: Meet the Team
-    summary: The researchers behind the project.
-    url: /team
-    icon: users
-  - title: Ethics Practices
-    summary: The principles that guide our work.
-    url: /ethics
-    icon: scale-balanced
-  - title: Materials
-    summary: Bibliography, research materials and reading list.
-    url: /materials
-    icon: book-open
-  - title: For Educators
-    summary: Discussion questions, syllabi and assignments.
-    url: /educators
-    icon: chalkboard-user
-  - title: Contact Us
-    summary: Get in touch or stay informed.
-    url: /contact
-    icon: envelope
 ---
 
 <h2 class="section-label"><span>About the Project</span></h2>
 
 <div class="about">
   <p class="about__lede">Women’s Work in New Mexico: Historical Perspectives and Contemporary Struggle is a two year oral history project funded by State Representative Eleanor Chavez’s GRO (government results and opportunity) budget, and headed by Dr. Divana Olivas of the University of New Mexico’s Chicana/o Studies department. This project aims to fill the gaps in history with regard to the women whose labor transformed New Mexico.</p>
-  <div class="about__cols">
-    <div class="about__col about__col--lead">
-      <span class="output-card__label">The Gap</span>
-      <p>The current scholarship on New Mexico labor history is largely centered on men’s stories, and significantly drops off after the mid-1970s. This project will focus on contemporary stories from the late-1970s to the present day, telling the story of Chicana women who shaped New Mexico through labor and community organizing.</p>
-    </div>
-    <div class="about__col">
-      <span class="output-card__label">The Approach</span>
-      <p>In addition to beginning to fill this historical gap, this project seeks to challenge hegemonic perspectives on labor history, going beyond the separation of the “domestic” and “work” spheres to consider the ways that these areas are interconnected and informed by gender, race, and class. For the purposes of this project, we define ‘labor’ as waged work, and will be focusing broadly on organizing efforts surrounding labor. This will undoubtedly focus heavily on union organizing, but other kinds of community organizing will also be included, and special attention will be paid to the sociocultural contexts that this organizing takes place within.</p>
-    </div>
-  </div>
-</div>
 
-<h3 class="subhead">Methodology</h3>
-<div class="method">
-  <p>Our methodology follows a community-engaged oral history approach, with our data collection beginning in late Spring/Summer of next year. While the main goal of the project is to modernize Chicana Women’s Labor history, archival and historical research will also be conducted to place our research in context.</p>
-</div>
-
-<h3 class="subhead">What We Will Produce</h3>
-<div class="outputs">
-  <div class="output-card">
-    <span class="output-card__label"><i class="fa-solid fa-globe" aria-hidden="true"></i> Website</span>
-    <p>The result of this project will be two-fold: by the end of the second year, we will have a publicly accessible website available, including video/audio of the interviews, verified transcripts, and contextual information in the form of historical essays, archival images, and case studies. Additionally, this website will house educational materials including discussion questions, suggested curriculum, and community-engaged project ideas.</p>
-  </div>
-  <div class="output-card">
-    <span class="output-card__label"><i class="fa-solid fa-book" aria-hidden="true"></i> Book</span>
-    <p>The second major output of this project will be a completed book proposal, which will translate the content available on the website into a photo book modeled after 500 years of Chicana Women’s History, edited by Elizabeth “Betita” Martinez.</p>
-  </div>
+  <dl class="about__list">
+    <div class="about__row"><dt>The Gap</dt><dd>The current scholarship on New Mexico labor history is largely centered on men’s stories, and significantly drops off after the mid-1970s. This project will focus on contemporary stories from the late-1970s to the present day, telling the story of Chicana women who shaped New Mexico through labor and community organizing.</dd></div>
+    <div class="about__row"><dt>The Approach</dt><dd>In addition to beginning to fill this historical gap, this project seeks to challenge hegemonic perspectives on labor history, going beyond the separation of the “domestic” and “work” spheres to consider the ways that these areas are interconnected and informed by gender, race, and class. For the purposes of this project, we define ‘labor’ as waged work, and will be focusing broadly on organizing efforts surrounding labor. This will undoubtedly focus heavily on union organizing, but other kinds of community organizing will also be included, and special attention will be paid to the sociocultural contexts that this organizing takes place within.</dd></div>
+    <div class="about__row"><dt>Methodology</dt><dd>Our methodology follows a community-engaged oral history approach, with our data collection beginning in late Spring/Summer of next year. While the main goal of the project is to modernize Chicana Women’s Labor history, archival and historical research will also be conducted to place our research in context.</dd></div>
+    <div class="about__row"><dt>Output: Website</dt><dd>The result of this project will be two-fold: by the end of the second year, we will have a publicly accessible website available, including video/audio of the interviews, verified transcripts, and contextual information in the form of historical essays, archival images, and case studies. Additionally, this website will house educational materials including discussion questions, suggested curriculum, and community-engaged project ideas.</dd></div>
+    <div class="about__row"><dt>Output: Book</dt><dd>The second major output of this project will be a completed book proposal, which will translate the content available on the website into a photo book modeled after 500 years of Chicana Women’s History, edited by Elizabeth “Betita” Martinez.</dd></div>
+  </dl>
 </div>
 
 {% include layout/section.html style="warm" %}
@@ -107,14 +63,4 @@ Despite these critical and revolutionary events, the gap in this history has bee
 
 {% include nav/portrait-grid.html items=site.narrators limit=4 %}
 
-<div class="cta-band">
-  <div>
-    <strong>Explore the map</strong>
-    <span>Every oral history is pinned to the place where the story happened.</span>
-  </div>
-  <a class="btn btn-primary" href="{{ '/oral-histories/' | relative_url }}">Open the map &rarr;</a>
-</div>
-
-<h2 class="section-label"><span>Explore the Project</span></h2>
-
-{% include nav/card-grid.html cards=page.cards class="card-grid--compact" %}
+<p class="more-link"><a class="btn btn-primary" href="{{ '/oral-histories/' | relative_url }}">View all oral histories &rarr;</a></p>

@@ -79,19 +79,19 @@ reading:
 {% include typography/alert.html class="info" text="This page is a work in progress. Materials will be added as the project develops." %}
 
 <nav class="jump-links" aria-label="On this page">
-  <a href="#bibliography"><span>01</span> Bibliography</a>
-  <a href="#research-materials"><span>02</span> Research Materials</a>
-  <a href="#reading-list"><span>03</span> Reading List</a>
+  <a href="#bibliography">Bibliography</a>
+  <a href="#research-materials">Research Materials</a>
+  <a href="#reading-list">Reading List</a>
 </nav>
 
-<h2 class="section-label" id="bibliography"><span>01 &middot; Bibliography</span></h2>
+<h2 class="section-label" id="bibliography"><span>Bibliography</span></h2>
 
 {% include nav/resource-list.html items=page.bibliography %}
 
-<h2 class="section-label" id="research-materials"><span>02 &middot; Research Materials</span></h2>
+<h2 class="section-label" id="research-materials"><span>Research Materials</span></h2>
 
 {% include nav/resource-list.html items=page.research %}
 
-<h2 class="section-label" id="reading-list"><span>03 &middot; Reading List</span></h2>
+<h2 class="section-label" id="reading-list"><span>Reading List</span></h2>
 
 {% include nav/resource-list.html items=page.reading %}

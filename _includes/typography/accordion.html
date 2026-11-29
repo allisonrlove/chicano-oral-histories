@@ -8,7 +8,7 @@
 <div class="accordion-list">
   {% for item in include.items %}
   <details class="accordion-item">
-    <summary><span class="accordion-item__num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ item.q }}</summary>
+    <summary>{{ item.q }}</summary>
     <div class="accordion-item__body">{{ item.a | markdownify }}</div>
   </details>
   {% endfor %}
