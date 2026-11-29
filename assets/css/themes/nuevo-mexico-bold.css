@@ -235,7 +235,17 @@ HOME: about, method, outputs
   padding-left: 1.25rem;
   border-left: 8px solid var(--terracotta);
 }
-.about__col { padding: 0; }
+.about__col {
+  padding: 1.5rem 1.75rem;
+  background: #fff;
+  border: var(--line);
+  box-shadow: var(--pop-sm);
+}
+.about__col p { margin-top: 1rem; font-size: 1.08rem; line-height: 1.6; }
+/* The shorter paragraph is set larger so both cards end up about the same height */
+.about__col--lead { background: var(--olive-deep); color: var(--cream); }
+.about__col--lead .output-card__label { background: var(--terracotta); color: #fff; }
+.about__col--lead p { font-size: 1.45rem; line-height: 1.5; }
 .method {
   padding: 1.5rem 1.75rem;
   background: #fff;

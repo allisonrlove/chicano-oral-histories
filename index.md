@@ -55,10 +55,12 @@ cards:
 <div class="about">
   <p class="about__lede">Women’s Work in New Mexico: Historical Perspectives and Contemporary Struggle is a two year oral history project funded by State Representative Eleanor Chavez’s GRO (government results and opportunity) budget, and headed by Dr. Divana Olivas of the University of New Mexico’s Chicana/o Studies department. This project aims to fill the gaps in history with regard to the women whose labor transformed New Mexico.</p>
   <div class="about__cols">
-    <div class="about__col">
+    <div class="about__col about__col--lead">
+      <span class="output-card__label">The Gap</span>
       <p>The current scholarship on New Mexico labor history is largely centered on men’s stories, and significantly drops off after the mid-1970s. This project will focus on contemporary stories from the late-1970s to the present day, telling the story of Chicana women who shaped New Mexico through labor and community organizing.</p>
     </div>
     <div class="about__col">
+      <span class="output-card__label">The Approach</span>
       <p>In addition to beginning to fill this historical gap, this project seeks to challenge hegemonic perspectives on labor history, going beyond the separation of the “domestic” and “work” spheres to consider the ways that these areas are interconnected and informed by gender, race, and class. For the purposes of this project, we define ‘labor’ as waged work, and will be focusing broadly on organizing efforts surrounding labor. This will undoubtedly focus heavily on union organizing, but other kinds of community organizing will also be included, and special attention will be paid to the sociocultural contexts that this organizing takes place within.</p>
     </div>
   </div>
