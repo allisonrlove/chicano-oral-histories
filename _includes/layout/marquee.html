@@ -1,0 +1,16 @@
+{% comment %}
+  MARQUEE STRIP  (made for this site)
+  A slowly scrolling band of short phrases. Stops if the visitor prefers reduced motion.
+
+  Usage:  {% include layout/marquee.html items=page.marquee %}
+  items is a simple list of short phrases.
+{% endcomment %}
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    {% for loop_n in (1..2) %}
+    <ul class="marquee__group">
+      {% for phrase in include.items %}<li>{{ phrase }}</li>{% endfor %}
+    </ul>
+    {% endfor %}
+  </div>
+</div>

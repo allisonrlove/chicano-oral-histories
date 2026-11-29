@@ -1,0 +1,92 @@
+{% comment %}
+  NEW MEXICO ORAL HISTORY MAP  (made for this site; Xanthan's nav/map.html is a world map)
+
+  Shows one pin for every narrator in the _narrators/ folder that has a geo line.
+  To add or move a pin: edit "geo: [latitude, longitude]" in that narrator's file.
+  The state outline comes from assets/data/new-mexico.geojson (US Census boundary).
+
+  Usage:  {% include nav/nm-map.html %}
+          {% include nav/nm-map.html height="420px" %}
+{% endcomment %}
+{% assign nm_map_id = include.id | default: "nm-map" %}
+<div class="nm-map-wrap">
+  <div id="{{ nm_map_id }}" class="nm-map" style="height: {{ include.height | default: '560px' }};" role="region" aria-label="Map of New Mexico showing oral history locations"></div>
+  <p class="nm-map__hint"><span>Click a pin to meet a narrator</span> &middot; Pins are placeholders until interviews are added</p>
+</div>
+
+<script>
+window.addEventListener('load', function () {
+  var el = document.getElementById('{{ nm_map_id }}');
+  if (!el || typeof L === 'undefined') { if (el) el.classList.add('nm-map--offline'); return; }
+
+  var narrators = [
+    {% for n in site.narrators %}{% if n.geo %}
+    {
+      name: {{ n.title | jsonify }},
+      place: {{ n.placename | jsonify }},
+      summary: {{ n.summary | jsonify }},
+      url: {{ n.url | relative_url | jsonify }},
+      img: {% capture nm_img %}{% include images/image-path.html image-path=n.thumbnail %}{% endcapture %}{{ nm_img | strip | jsonify }},
+      lat: {{ n.geo[0] }},
+      lng: {{ n.geo[1] }}
+    },
+    {% endif %}{% endfor %}
+  ];
+
+  var map = L.map(el, { zoomControl: true, scrollWheelZoom: false, attributionControl: true, zoomSnap: 0.25, zoomDelta: 0.5 });
+  map.attributionControl.setPrefix(false);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 12
+  }).addTo(map);
+
+  // Click the map once to enable scroll-zoom, so page scrolling is not hijacked.
+  map.on('click', function () { map.scrollWheelZoom.enable(); });
+  map.on('mouseout', function () { map.scrollWheelZoom.disable(); });
+
+  fetch({{ '/assets/data/new-mexico.geojson' | relative_url | jsonify }})
+    .then(function (r) { return r.json(); })
+    .then(function (gj) {
+      var geom = gj.geometry || gj.features[0].geometry;
+      var ring = geom.coordinates[0].map(function (c) { return [c[1], c[0]]; });
+      var world = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
+
+      // Cream "mask" over everything except New Mexico
+      L.polygon([world, ring], { stroke: false, fillColor: '#FBF7F0', fillOpacity: 0.93, interactive: false }).addTo(map);
+      // Outline of the state
+      var state = L.polygon(ring, { color: '#262B1C', weight: 3, fillColor: '#F0E2CF', fillOpacity: 0.25, interactive: false, className: 'nm-outline' }).addTo(map);
+
+      var bounds = state.getBounds();
+      map.fitBounds(bounds, { padding: [4, 4] });
+      map.setMaxBounds(bounds.pad(0.2));
+      map.setMinZoom(map.getZoom() - 0.75);
+    });
+
+  narrators.forEach(function (n) {
+    var icon = L.divIcon({
+      className: 'nm-pin',
+      html: '<span class="nm-pin__dot"></span>',
+      iconSize: [26, 26],
+      iconAnchor: [13, 13],
+      popupAnchor: [0, -14]
+    });
+    var popup =
+      '<a class="nm-popup" href="' + n.url + '">' +
+        '<img src="' + n.img + '" alt="">' +
+        '<span class="nm-popup__body">' +
+          '<span class="nm-popup__place">' + n.place + '</span>' +
+          '<strong class="nm-popup__name">' + n.name + '</strong>' +
+          '<span class="nm-popup__sum">' + n.summary + '</span>' +
+          '<span class="nm-popup__go">Listen &rarr;</span>' +
+        '</span>' +
+      '</a>';
+    L.marker([n.lat, n.lng], { icon: icon, title: n.name + ' - ' + n.place })
+      .addTo(map)
+      .bindPopup(popup, { minWidth: 240, maxWidth: 280, closeButton: false });
+  });
+
+  // Fallback view before the outline loads
+  map.setView([34.4, -106.1], 6);
+});
+</script>

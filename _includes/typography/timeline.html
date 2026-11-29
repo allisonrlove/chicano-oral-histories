@@ -1,0 +1,16 @@
+{% comment %}
+  TIMELINE  (made for this site)
+  A scrolling row of dated moments.
+
+  Usage:  {% include typography/timeline.html items=page.timeline %}
+  Each item:  year, title, text
+{% endcomment %}
+<div class="timeline" role="list" tabindex="0" aria-label="Timeline of labor history in New Mexico">
+  {% for t in include.items %}
+  <div class="timeline__item" role="listitem">
+    <span class="timeline__year">{{ t.year }}</span>
+    <h3 class="timeline__title">{{ t.title }}</h3>
+    {% if t.text %}<p class="timeline__text">{{ t.text }}</p>{% endif %}
+  </div>
+  {% endfor %}
+</div>

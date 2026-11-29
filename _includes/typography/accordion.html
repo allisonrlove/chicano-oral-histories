@@ -1,0 +1,15 @@
+{% comment %}
+  ACCORDION  (made for this site)
+  Click-to-open questions and answers. Uses plain HTML <details>, no JavaScript.
+
+  Usage:  {% include typography/accordion.html items=page.questions %}
+  Each item:  q (the heading), a (the text shown when opened)
+{% endcomment %}
+<div class="accordion-list">
+  {% for item in include.items %}
+  <details class="accordion-item">
+    <summary><span class="accordion-item__num">{{ forloop.index | prepend: "0" | slice: -2, 2 }}</span>{{ item.q }}</summary>
+    <div class="accordion-item__body">{{ item.a | markdownify }}</div>
+  </details>
+  {% endfor %}
+</div>

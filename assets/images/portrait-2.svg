@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Portrait placeholder">
+  <!-- PLACEHOLDER PORTRAIT. Replace with a real square photo in assets/images/. -->
+  <rect width="400" height="400" fill="#46502D"/>
+  <circle cx="200" cy="160" r="70" fill="#C6966A"/>
+  <path d="M60 400 C60 300 130 250 200 250 C270 250 340 300 340 400 Z" fill="#C6966A"/>
+</svg>

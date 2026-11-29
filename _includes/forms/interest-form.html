@@ -1,0 +1,31 @@
+{% comment %}
+  INTEREST FORM  (made for this site) - MOCK-UP, NOT CONNECTED YET
+
+  To make it real, pick ONE:
+    1. Formspree (free): sign up at formspree.io, then change the <form> line to
+         <form action="https://formspree.io/f/YOUR_ID" method="POST" class="interest-form">
+       and delete the onsubmit="..." part.
+    2. Google Form: delete this include on the Contact page and embed the Google
+       Form's <iframe> instead.
+{% endcomment %}
+<form class="interest-form" onsubmit="event.preventDefault(); this.querySelector('.interest-form__status').hidden = false; this.reset();">
+  <div class="interest-form__row">
+    <label>Name<input type="text" name="name" placeholder="Your name" required></label>
+    <label>Email<input type="email" name="email" placeholder="you@example.com" required></label>
+  </div>
+  <label>Affiliation <span class="optional">(optional)</span>
+    <input type="text" name="affiliation" placeholder="School, organization or community">
+  </label>
+  <fieldset>
+    <legend>I’m interested in</legend>
+    <label class="check"><input type="checkbox" name="interest" value="updates"> Project updates</label>
+    <label class="check"><input type="checkbox" name="interest" value="participate"> Sharing a story</label>
+    <label class="check"><input type="checkbox" name="interest" value="collaborate"> Collaborating</label>
+    <label class="check"><input type="checkbox" name="interest" value="teach"> Teaching with the materials</label>
+  </fieldset>
+  <label>Message <span class="optional">(optional)</span>
+    <textarea name="message" rows="4" placeholder="Tell us a little about your interest."></textarea>
+  </label>
+  <button type="submit" class="btn btn-primary">Send</button>
+  <p class="interest-form__status" hidden>Thanks! This form is a mock-up and is not connected yet, so nothing was sent.</p>
+</form>
