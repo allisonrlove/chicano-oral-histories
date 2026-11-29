@@ -82,13 +82,13 @@ a:hover { color: var(--terracotta-dark); }
   box-shadow: var(--pop-sm);
   transition: transform .12s, box-shadow .12s, background .12s;
 }
-.btn-primary { background: var(--terracotta); color: var(--cream); }
+.btn-primary { background: var(--terracotta); color: var(--cream) !important; border: var(--line) !important; }
 .btn-outline-primary { background: transparent; }
 .btn:hover, .btn-primary:hover, .btn-outline-primary:hover, .btn-secondary:hover {
   color: var(--ink); background: var(--sand-light);
   transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink);
 }
-.btn-primary:hover { color: var(--cream); background: var(--terracotta-dark); }
+.btn-primary:hover { color: var(--cream) !important; background: var(--terracotta-dark); }
 .btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--ink); }
 
 
@@ -327,8 +327,8 @@ PORTRAITS + FILTER CHIPS
 }
 .cta-band strong { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; }
 .cta-band span { font-size: 1.05rem; }
-.cta-band .btn, .cta-band .btn-primary { background: var(--cream); color: var(--ink); }
-.cta-band .btn:hover, .cta-band .btn-primary:hover { background: var(--sand-light); color: var(--ink); }
+.cta-band .btn, .cta-band .btn-primary { background: var(--cream); color: var(--ink) !important; border: var(--line) !important; }
+.cta-band .btn:hover, .cta-band .btn-primary:hover { background: var(--sand-light); color: var(--ink) !important; }
 
 
 /*****************************************************************************
