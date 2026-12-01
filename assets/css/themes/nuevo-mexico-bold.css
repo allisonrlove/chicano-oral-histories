@@ -264,21 +264,8 @@ BANDS: the dark "Historical Context" band
 .section-warm h2, .section-warm h3 { color: #fff; }
 .section-warm p { font-size: 1.1rem; color: rgba(255, 255, 255, 0.93); }
 .section-warm a, .section-warm a:visited { color: #fff; }
-.section-warm .context-card {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 3px;
-  padding: 1.5rem 1.6rem;
-}
-.section-warm .context-card h3 {
-  font-family: var(--font-label);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--sand-light);
-}
-.section-warm .context-card p { font-size: 1.05rem; line-height: 1.7; }
+.section-warm .prose-columns { column-rule: 1px solid rgba(255, 255, 255, 0.2); }
+.section-warm .prose-columns p { font-size: 1.05rem; line-height: 1.7; }
 
 
 /*****************************************************************************
