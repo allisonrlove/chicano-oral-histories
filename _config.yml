@@ -8,7 +8,7 @@ baseurl:
 #   nuevo-mexico-bold  - poster / zine look (current)
 #   nuevo-mexico       - original softer, editorial look
 # To switch, change the name below and save. Nothing else needs to change.
-theme_css: nuevo-mexico
+theme_css: nuevo-mexico-bold
 
 # ORAL HISTORY NARRATORS: each file in the _narrators/ folder becomes its own page
 # at /oral-histories/<file-name>/ and a pin on the map. See README.md.
