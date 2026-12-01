@@ -4,7 +4,7 @@
     assets/images/ and pointing the "thumbnail:" line at it.
   -->
   <rect width="400" height="400" fill="#E6EBEC"/>
-  <circle cx="200" cy="160" r="70" fill="#46502D" opacity="0.85"/>
-  <path d="M60 400 C60 300 130 250 200 250 C270 250 340 300 340 400 Z" fill="#46502D" opacity="0.85"/>
-  <rect x="0" y="372" width="400" height="28" fill="#B5502A"/>
+  <circle cx="200" cy="160" r="70" fill="#1F5280" opacity="0.85"/>
+  <path d="M60 400 C60 300 130 250 200 250 C270 250 340 300 340 400 Z" fill="#1F5280" opacity="0.85"/>
+  <rect x="0" y="372" width="400" height="28" fill="#1F5280"/>
 </svg>
