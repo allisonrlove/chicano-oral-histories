@@ -52,10 +52,10 @@ window.addEventListener('load', function () {
       var ring = geom.coordinates[0].map(function (c) { return [c[1], c[0]]; });
       var world = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
 
-      // White "mask" over everything except New Mexico
-      L.polygon([world, ring], { stroke: false, fillColor: '#FFFFFF', fillOpacity: 0.93, interactive: false }).addTo(map);
+      // Cream "mask" over everything except New Mexico
+      L.polygon([world, ring], { stroke: false, fillColor: '#FAF5EB', fillOpacity: 0.93, interactive: false }).addTo(map);
       // Outline of the state
-      var state = L.polygon(ring, { color: '#1F5280', weight: 2, fillColor: '#EEF3F7', fillOpacity: 0.3, interactive: false, className: 'nm-outline' }).addTo(map);
+      var state = L.polygon(ring, { color: '#2F3820', weight: 2, fillColor: '#F0E2CF', fillOpacity: 0.3, interactive: false, className: 'nm-outline' }).addTo(map);
 
       var bounds = state.getBounds();
       map.fitBounds(bounds, { padding: [4, 4] });
