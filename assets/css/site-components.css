@@ -18,12 +18,9 @@ works. Colors, fonts and the "look" live in assets/css/themes/.
 .about__row { display: grid; gap: .5rem; grid-template-columns: 1fr; padding: 1.25rem 0; }
 .about__row dt, .about__row dd { margin: 0; }
 .about__row dd { max-width: 46rem; }
-.prose-columns { max-width: none; }
-.prose-columns p { max-width: none !important; orphans: 3; widows: 3; }
 .more-link { margin: 1.5rem 0 0; }
 @media (min-width: 900px) {
   .about__row { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
-  .prose-columns { column-count: 2; column-gap: 3rem; }
 }
 /* ---------- Portrait grid + filter chips ---------- */
 .portrait-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin: 1rem 0 2rem; }
