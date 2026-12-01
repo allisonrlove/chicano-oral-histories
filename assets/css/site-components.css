@@ -104,3 +104,15 @@ works. Colors, fonts and the "look" live in assets/css/themes/.
 /* ---------- Footer ---------- */
 .site-footer__inner { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; }
 .site-footer__nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-content: flex-start; }
+/* ---------- Home: Historical Context cards ---------- */
+.context-grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+.context-card h3 { margin: 0 0 .75rem; }
+.context-card p { max-width: none !important; margin: 0 0 1rem; }
+.context-card p:last-child { margin-bottom: 0; }
+@media (min-width: 900px) {
+  .context-grid { grid-template-columns: 1fr 1fr; grid-template-areas: "a c" "b c" "d d"; }
+  .context-card--a { grid-area: a; }
+  .context-card--b { grid-area: b; }
+  .context-card--c { grid-area: c; }
+  .context-card--d { grid-area: d; }
+}
