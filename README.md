@@ -10,7 +10,7 @@ Website for the University of New Mexico Chicana/o Studies Department’s oral h
 |---|---|
 | Change the site title, tagline or description | `_config.yml` |
 | Add, rename or reorder menu tabs | `_data/nav-top.yml` |
-| Change the home page banner, text or cards | `index.md` |
+| Change the home page banner or text | `index.md` |
 | Add or edit team members | `team.md` |
 | Add an oral history narrator (own page + map pin + card) | a new file in `_narrators/` (copy `narrator-01.md`) |
 | Change the oral histories landing page text | `oral-histories.md` |
@@ -23,7 +23,7 @@ Website for the University of New Mexico Chicana/o Studies Department’s oral h
 | Switch between the two looks | `theme_css:` in `_config.yml` (see Design) |
 | Replace images | put the file in `assets/images/` and update the path in the page |
 
-Every page starts with a comment box (lines beginning `#`) explaining how to edit it. The part between the two `---` lines is the page’s settings (banner, cards, people). Everything below is the page text, written in [Markdown](https://www.markdownguide.org/basic-syntax/).
+Every page starts with a comment box (lines beginning `#`) explaining how to edit it. The part between the two `---` lines is the page’s settings (banner, people). Everything below is the page text, written in [Markdown](https://www.markdownguide.org/basic-syntax/).
 
 > The project description, historical context and ethics wording come straight from the project documents. Please don’t change them without the team’s approval.
 
@@ -91,3 +91,7 @@ bundle exec jekyll serve
 ```
 
 Then open http://127.0.0.1:4000. Edits made on GitHub are published automatically by GitHub Pages.
+
+## Design principle
+
+Everything on the site should have a purpose. Please don’t add decorative graphics, numbers, icons or colors that don’t help a visitor find, read or understand something.

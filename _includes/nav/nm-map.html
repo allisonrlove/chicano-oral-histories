@@ -53,9 +53,9 @@ window.addEventListener('load', function () {
       var world = [[-85, -180], [-85, 180], [85, 180], [85, -180]];
 
       // Cream "mask" over everything except New Mexico
-      L.polygon([world, ring], { stroke: false, fillColor: '#FBF7F0', fillOpacity: 0.93, interactive: false }).addTo(map);
+      L.polygon([world, ring], { stroke: false, fillColor: '#FAF5EB', fillOpacity: 0.93, interactive: false }).addTo(map);
       // Outline of the state
-      var state = L.polygon(ring, { color: '#262B1C', weight: 3, fillColor: '#F0E2CF', fillOpacity: 0.25, interactive: false, className: 'nm-outline' }).addTo(map);
+      var state = L.polygon(ring, { color: '#2F3820', weight: 2, fillColor: '#F0E2CF', fillOpacity: 0.3, interactive: false, className: 'nm-outline' }).addTo(map);
 
       var bounds = state.getBounds();
       map.fitBounds(bounds, { padding: [4, 4] });

@@ -12,23 +12,16 @@ works. Colors, fonts and the "look" live in assets/css/themes/.
 .section-label { margin: 3rem 0 1.25rem; }
 .section-intro { max-width: 46rem; margin-bottom: 1.5rem; }
 
-/* ---------- Home: about / method / outputs ---------- */
-.about__lede { max-width: none !important; margin-bottom: 1.75rem; }
-.about__cols { display: grid; gap: 2rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
-.about__col p, .method p, .output-card p { max-width: none !important; margin: 0; }
-.method { margin-bottom: 1.75rem; }
-.outputs { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-bottom: 1rem; }
-.output-card { padding: 1.5rem; }
-.output-card__label { display: block; margin-bottom: .6rem; }
-.subhead { margin: 2.25rem 0 1rem; }
-.prose-columns { max-width: none; }
-.prose-columns p { max-width: none !important; break-inside: avoid-column; }
+/* ---------- Home: about list ---------- */
+.about__lede { max-width: none !important; margin-bottom: 2rem; }
+.about__list { margin: 0; }
+.about__row { display: grid; gap: .5rem; grid-template-columns: 1fr; padding: 1.25rem 0; }
+.about__row dt, .about__row dd { margin: 0; }
+.about__row dd { max-width: 46rem; }
+.more-link { margin: 1.5rem 0 0; }
 @media (min-width: 900px) {
-  .about__cols { grid-template-columns: 1fr 1fr; gap: 3rem; }
-  .outputs { grid-template-columns: 1fr 1fr; }
-  .prose-columns { column-count: 2; column-gap: 3rem; }
+  .about__row { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
 }
-
 /* ---------- Portrait grid + filter chips ---------- */
 .portrait-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); margin: 1rem 0 2rem; }
 .portrait { display: block; text-decoration: none; }
@@ -39,13 +32,6 @@ works. Colors, fonts and the "look" live in assets/css/themes/.
 .chip { cursor: pointer; padding: .35rem .85rem; background: none; }
 @media (min-width: 640px) { .portrait-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 960px) { .portrait-grid { grid-template-columns: repeat(4, 1fr); } }
-
-/* ---------- Call-to-action band ---------- */
-.cta-band { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; padding: 1.5rem; margin: 2rem 0; }
-.cta-band strong, .cta-band span { display: block; }
-
-/* ---------- Compact cards ---------- */
-.card-grid--compact .card-img-top { display: none; }
 
 /* ---------- Map ---------- */
 .nm-map-wrap { margin: 1rem 0 2rem; }
@@ -70,7 +56,7 @@ works. Colors, fonts and the "look" live in assets/css/themes/.
 .accordion-list { margin-bottom: 2rem; }
 .accordion-item summary { cursor: pointer; list-style: none; padding: 1rem 0; }
 .accordion-item summary::-webkit-details-marker { display: none; }
-.accordion-item__body { padding: 0 0 1rem 2.5rem; }
+.accordion-item__body { padding: 0 0 1rem; }
 
 /* ---------- Educator cards / steps ---------- */
 .edu-grid, .steps { display: grid; gap: 1.25rem; grid-template-columns: 1fr; margin-bottom: 2rem; }
@@ -118,3 +104,8 @@ works. Colors, fonts and the "look" live in assets/css/themes/.
 /* ---------- Footer ---------- */
 .site-footer__inner { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; }
 .site-footer__nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-content: flex-start; }
+/* ---------- Home: Historical Context, two flowing columns ---------- */
+.prose-columns p { max-width: none !important; margin: 0 0 1.1rem; orphans: 3; widows: 3; }
+@media (min-width: 900px) {
+  .prose-columns { column-count: 2; column-gap: 3.5rem; }
+}
