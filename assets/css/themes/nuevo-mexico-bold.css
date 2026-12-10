@@ -86,12 +86,11 @@ a:hover { color: var(--blue); }
   box-shadow: none;
   transition: background .15s, color .15s, border-color .15s;
 }
-.btn-primary { background: var(--blue-deep); color: #fff !important; border: 1px solid var(--blue-deep) !important; }
-.btn-outline-primary { background: transparent; }
-.btn:hover, .btn-outline-primary:hover, .btn-secondary:hover {
+.btn-primary, .btn-outline-primary { background: var(--blue-deep); color: #fff !important; border: 1px solid var(--blue-deep) !important; }
+.btn:hover, .btn-secondary:hover {
   color: #fff; background: var(--blue-deep); transform: none; box-shadow: none;
 }
-.btn-primary:hover { color: #fff !important; background: var(--blue) !important; border-color: var(--blue) !important; transform: none; box-shadow: none; }
+.btn-primary:hover, .btn-outline-primary:hover { color: #fff !important; background: var(--blue) !important; border-color: var(--blue) !important; transform: none; box-shadow: none; }
 .btn:active { transform: none; box-shadow: none; }
 
 
@@ -252,6 +251,78 @@ HOME: about list (label on the left, text on the right)
   padding-top: 0.35rem;
 }
 .about__row dd { font-size: 1.1rem; line-height: 1.65; }
+
+/*****************************************************************************
+ABOUT (history) + TIMELINE  on the team page
+*****************************************************************************/
+.history__lede {
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  line-height: 1.5;
+  color: var(--olive-deep);
+}
+.history__body p { font-size: 1.12rem; line-height: 1.75; }
+.timeline {
+  background: var(--blue-tint);
+  border-top: 3px solid var(--terracotta);
+  border-radius: 3px;
+}
+.timeline__title {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+.timeline__list li { border-left: 2px solid var(--terracotta); font-size: 1rem; line-height: 1.4; }
+.timeline__list li::before {
+  content: "";
+  position: absolute;
+  left: -6px; top: .35rem;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 2px solid var(--terracotta);
+}
+.timeline__year {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--olive-deep);
+}
+
+/*****************************************************************************
+PHOTOS woven through the home page
+*****************************************************************************/
+.photo__img { border-radius: 3px; background: var(--mist); box-shadow: var(--pop); }
+.collage .photo__img { border: 6px solid #fff; box-shadow: 0 6px 22px rgba(38, 43, 28, 0.22); }
+.collage__inset { transform: rotate(2deg); }
+.photo__caption { font-family: var(--font-label); font-size: 0.8rem; line-height: 1.4; color: var(--text-muted); }
+.collage__inset .photo__caption { background: #fff; padding: .4rem .6rem; margin-top: -.15rem; }
+.photo__credit { font-size: 0.7rem; opacity: .8; }
+
+.about-feature { border-top: 1px solid var(--hairline); }
+.about-feature__label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta-dark);
+}
+.about-feature__text p, .outputs__item p { font-size: 1.15rem; line-height: 1.7; }
+
+.image-band__shade { background: linear-gradient(to top, rgba(38, 43, 28, 0.88), rgba(38, 43, 28, 0.25)); }
+.image-band__text {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+  font-weight: 600;
+  color: #fff;
+}
+.image-band__caption { font-family: var(--font-label); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); }
+
+.outputs { border-top: 1px solid var(--hairline); padding-top: 2.5rem; }
 
 /*****************************************************************************
 BANDS: the dark "Historical Context" band
