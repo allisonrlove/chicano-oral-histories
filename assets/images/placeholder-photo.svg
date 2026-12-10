@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder photograph">
+  <!-- PLACEHOLDER for home page photos. Replace by dropping a real image in assets/images/
+       and changing the "image:" line for that photo in index.md. -->
+  <rect width="800" height="600" fill="#E9DCC6"/>
+  <circle cx="560" cy="210" r="70" fill="#C6966A" opacity="0.7"/>
+  <path d="M0 400 L130 350 L260 385 L400 330 L560 390 L700 345 L800 375 L800 600 L0 600 Z" fill="#B5502A" opacity="0.8"/>
+  <path d="M0 470 L180 440 L380 470 L600 435 L800 465 L800 600 L0 600 Z" fill="#8F3E1C" opacity="0.85"/>
+  <g fill="none" stroke="#46502D" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.55">
+    <rect x="330" y="210" width="140" height="110" rx="10"/>
+    <circle cx="400" cy="265" r="28"/>
+    <path d="M360 210 L375 192 L425 192 L440 210"/>
+  </g>
+</svg>
