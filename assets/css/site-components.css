@@ -12,6 +12,41 @@ works. Colors, fonts and the "look" live in assets/css/themes/.
 .section-label { margin: 3rem 0 1.25rem; }
 .section-intro { max-width: 46rem; margin-bottom: 1.5rem; }
 
+/* ---------- Home: photos woven into the text ---------- */
+.photo { margin: 0; }
+.photo__img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.photo__caption { padding-top: .6rem; }
+.photo__credit { display: block; }
+
+.home-intro { display: grid; gap: 2.5rem; grid-template-columns: 1fr; align-items: center; margin-bottom: 1rem; }
+.home-intro .about__lede { margin-bottom: 0; }
+.collage { position: relative; padding-bottom: 5rem; }
+.collage__main { width: 72%; }
+.collage__main .photo__img { aspect-ratio: 3 / 4; }
+.collage__inset { position: absolute; right: 0; bottom: 0; width: 58%; }
+
+.about-feature { display: grid; gap: 1.5rem; grid-template-columns: 1fr; align-items: center; padding: 2rem 0; }
+.about-feature__label { margin: 0 0 .75rem; }
+.about-feature__text p { max-width: 38rem; margin: 0; }
+
+.image-band { position: relative; display: flex; align-items: flex-end; min-height: 22rem; margin: 3rem 0; background-size: cover; background-position: center; background-attachment: fixed; }
+.image-band__shade { position: absolute; inset: 0; }
+.image-band__inner { position: relative; padding-top: 4rem; padding-bottom: 2.5rem; }
+.image-band__text { max-width: 22ch !important; margin: 0 0 .75rem; }
+.image-band__caption { margin: 0; }
+
+.outputs { display: grid; gap: 2.5rem; grid-template-columns: 1fr; padding: 1rem 0 2rem; }
+.outputs__item p { max-width: 38rem; }
+.photo--small { max-width: 16rem; margin-top: 1.25rem; }
+
+@media (min-width: 900px) {
+  .home-intro { grid-template-columns: 1.15fr .85fr; gap: 4rem; }
+  .about-feature { grid-template-columns: 1fr 1fr; gap: 4rem; padding: 3rem 0; }
+  .about-feature--flip .photo { order: 2; }
+  .outputs { grid-template-columns: 1fr 1fr; gap: 4rem; }
+}
+@media (max-width: 899px) { .image-band { background-attachment: scroll; } }
+
 /* ---------- Home: about list ---------- */
 .about__lede { max-width: none !important; margin-bottom: 2rem; }
 .about__list { margin: 0; }
@@ -104,6 +139,21 @@ works. Colors, fonts and the "look" live in assets/css/themes/.
 /* ---------- Footer ---------- */
 .site-footer__inner { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; justify-content: space-between; }
 .site-footer__nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-content: flex-start; }
+/* ---------- About (history) on the team page ---------- */
+.history__lede { max-width: none !important; margin-bottom: 2rem; }
+.history__layout { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+.history__body p { max-width: 46rem; margin: 0 0 1.25rem; }
+.timeline { padding: 1.5rem; align-self: start; }
+.timeline__title { margin: 0 0 1rem; }
+.timeline__list { list-style: none; margin: 0; padding: 0; max-width: none !important; }
+.timeline__list li { position: relative; padding: 0 0 1rem 1.25rem; margin: 0; }
+.timeline__list li:last-child { padding-bottom: 0; }
+.timeline__year { display: block; }
+@media (min-width: 900px) {
+  .history__layout { grid-template-columns: minmax(0, 1fr) 19rem; gap: 3.5rem; }
+  .timeline { position: sticky; top: 1.5rem; }
+}
+
 /* ---------- Home: Historical Context, two flowing columns ---------- */
 .prose-columns p { max-width: none !important; margin: 0 0 1.1rem; orphans: 3; widows: 3; }
 @media (min-width: 900px) {

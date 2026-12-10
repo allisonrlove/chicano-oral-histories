@@ -1,0 +1,19 @@
+{% comment %}
+  Image band: a full-width photo with a line of text laid over it.
+  Breaks out of the page container (like layout/section.html) and
+  reopens it afterwards, so it needs no "end" include.
+
+  Parameters: image, text, caption (optional), credit (optional)
+{% endcomment %}
+{% capture band_url %}{% include images/image-path.html image-path=include.image %}{% endcapture %}
+{::nomarkdown}
+</div>
+<div class="image-band" style="background-image: url('{{ band_url | strip }}');">
+  <div class="image-band__shade"></div>
+  <div class="container image-band__inner">
+    <p class="image-band__text">{{ include.text }}</p>
+    {% if include.caption %}<p class="image-band__caption">{{ include.caption }}{% if include.credit %} · {{ include.credit }}{% endif %}</p>{% endif %}
+  </div>
+</div>
+<div class="container">
+{:/nomarkdown}

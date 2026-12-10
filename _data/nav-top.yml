@@ -1,9 +1,8 @@
 # Links in the top menu, in order. To rename a tab, change its title.
 # To add a tab, copy a pair of lines (title + url). The url is the page's file
-# name without ".md" (e.g. team.md -> /team). Home is just "/".
-- title: "Home"
-  url: /
-- title: "Meet the Team"
+# name without ".md" (e.g. team.md -> /team). The site title (top left) links
+# home, so there is no separate Home tab.
+- title: "About"
   url: /team
 - title: "Oral Histories"
   url: /oral-histories

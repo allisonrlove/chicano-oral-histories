@@ -1,0 +1,9 @@
+{% comment %}
+  A single captioned photo.
+  Parameters: image, alt (optional), caption, credit (optional), class (optional)
+{% endcomment %}
+{% capture photo_url %}{% include images/image-path.html image-path=include.image %}{% endcapture %}
+<figure class="photo {{ include.class }}">
+  <img class="photo__img" src="{{ photo_url | strip }}" alt="{{ include.alt | default: include.caption }}" loading="lazy">
+  <figcaption class="photo__caption">{{ include.caption }}{% if include.credit %}<span class="photo__credit">{{ include.credit }}</span>{% endif %}</figcaption>
+</figure>
